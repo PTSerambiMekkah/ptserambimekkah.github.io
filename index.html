@@ -293,13 +293,29 @@ footer>*{position:relative}
 .sth.rect{border-radius:10px;width:78px;height:98px}
 @media(max-width:760px){.mu,.mu.rev{grid-template-columns:1fr;gap:26px}.mu.rev .mf{order:0}.mf{max-width:280px}.lib{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.mf::before,.mfr::after,.orn b{animation:none!important}}
+/* flipbook */
+.bks{position:relative;border-radius:22px;padding:28px 14px 18px;min-height:340px;background:radial-gradient(70% 60% at 50% 0%,#14703f,transparent 70%),linear-gradient(160deg,#0c3b22,#071f13);box-shadow:0 24px 54px rgba(12,59,34,.35);overflow:hidden;display:flex;flex-direction:column;align-items:center}
+.bks::before{content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='white' stroke-width='1.2'%3E%3Crect x='20' y='20' width='40' height='40'/%3E%3Crect x='20' y='20' width='40' height='40' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3C/svg%3E") 0 0/80px 80px;animation:pat 50s linear infinite}
+.bkw{position:relative;width:100%;display:flex;justify-content:center;min-height:0}
+#bk{max-width:100%}
+.bpg{background:#fff;overflow:hidden}.bpg img{width:100%;height:100%;display:block;object-fit:fill;user-select:none;-webkit-user-drag:none}
+.bkl{position:relative;color:#cfe3d5;text-align:center;padding:60px 10px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.bkl .sp{width:46px;height:46px;border-radius:50%;border:4px solid rgba(255,255,255,.2);border-top-color:var(--y);animation:spin 1s linear infinite}
+.bkc{position:relative;display:flex;align-items:center;gap:12px;margin-top:18px;background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:8px 14px;color:#fff;font-weight:700}
+.bkc[hidden],.bkl[hidden]{display:none}
+.bkc button{width:40px;height:40px;border-radius:50%;border:0;background:var(--y);color:#10281a;font:700 1.6rem/1 sans-serif;cursor:pointer;transition:filter .2s,scale .2s}.bkc button:hover{filter:brightness(1.1);scale:1.08}.bkc button[hidden]{display:none}
+.bkc .btn,.bkc span{white-space:nowrap}.bkc .btn{padding:8px 16px;font-size:.88rem}
+@media(max-width:480px){.bkc{gap:8px;padding:8px 10px}.bkc button{width:36px;height:36px}.bkc .btn{padding:8px 12px;font-size:.8rem}}
+.bks:fullscreen{justify-content:center;border-radius:0}
+@media(prefers-reduced-motion:reduce){.bks::before,.bkl .sp{animation:none!important}}
 </style>
 </head>
 <body>
 <div id="prog"></div>
 <header><div class="top">
   <a class="brand" href="#beranda"><img src="logo.png" alt="Logo PTSM">Pesantren Terpadu Serambi Mekkah</a>
-  <nav><a href="#beranda">Beranda</a><div class="dd"><button type="button" class="ddb" aria-haspopup="true" aria-expanded="false">Tentang Kami<svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ddp"><div class="ddi"><a href="#tentang/profil">Profil Pesantren</a><a href="#tentang/sejarah">Sejarah</a><a href="#muassis">Muassis (Pendiri)</a><a href="#tentang/visi">Visi &amp; Misi</a><a href="#pimpinan">Pimpinan &amp; Struktur</a></div></div></div><div class="dd"><button type="button" class="ddb" aria-haspopup="true" aria-expanded="false">Kesantrian<svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ddp"><div class="ddi"><a href="#ekskul">Ekstrakurikuler</a><a href="#prestasi">Prestasi</a><a href="#galeri">Galeri</a><a href="#video">Video</a></div></div></div><a href="#berita">Berita</a><div class="dd"><button type="button" class="ddb" aria-haspopup="true" aria-expanded="false">Layanan<svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ddp"><div class="ddi"><a href="#perpustakaan">Perpustakaan</a><a href="#psb">Penerimaan Santri Baru</a><a href="#pembayaran">Pembayaran</a></div></div></div><a href="#kontak">Kontak</a><a href="#admin">Admin</a><a href="#" id="lg" title="Language">EN</a></nav>
+  <nav><a href="#beranda">Beranda</a><div class="dd"><button type="button" class="ddb" aria-haspopup="true" aria-expanded="false">Tentang Kami<svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ddp"><div class="ddi"><a href="#tentang/profil">Profil Pesantren</a><a href="#tentang/sejarah">Sejarah</a><a href="#muassis">Muassis (Pendiri)</a><a href="#tentang/visi">Visi &amp; Misi</a><a href="#pimpinan">Pimpinan &amp; Struktur</a></div></div></div><div class="dd"><button type="button" class="ddb" aria-haspopup="true" aria-expanded="false">Kesantrian<svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ddp"><div class="ddi"><a href="#ekskul">Ekstrakurikuler</a><a href="#prestasi">Prestasi</a><a href="#galeri">Galeri</a><a href="#video">Video</a></div></div></div><a href="#berita">Berita</a><div class="dd"><button type="button" class="ddb" aria-haspopup="true" aria-expanded="false">Layanan<svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ddp"><div class="ddi"><a href="#perpustakaan">Perpustakaan</a>
+      <a href="#brosur">Brosur</a><a href="#psb">Penerimaan Santri Baru</a><a href="#pembayaran">Pembayaran</a></div></div></div><a href="#kontak">Kontak</a><a href="#admin">Admin</a><a href="#" id="lg" title="Language">EN</a></nav>
 </div></header>
 <div id="sheet"><div></div></div>
 <nav id="bb"><a href="#beranda"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg><span>Beranda</span></a><button type="button" id="jl" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Jelajahi</span></button><a href="#psb"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7zM12 11v6M9 14h6"/></svg><span>Daftar</span></a><a href="#kontak"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v13H8l-4 4z"/></svg><span>Kontak</span></a></nav>
@@ -440,7 +456,7 @@ const EN = {
   'Tempat lahir':'Place of birth','Tanggal lahir':'Date of birth','Asal sekolah':'Previous school','Jenjang yang dituju':'Level applying for',
   'Nama orang tua / wali':"Parent / guardian's name",'No. HP / WhatsApp wali':"Guardian's phone / WhatsApp",'Alamat lengkap':'Full address','Kirim pendaftaran':'Submit application',
   'Terima kasih, pendaftaran sudah kami terima. Panitia akan menghubungi wali melalui nomor yang diisi.':'Thank you, we have received your application. The committee will contact the guardian via the number provided.',
-  'Telepon / WhatsApp:':'Phone / WhatsApp:','Tautan':'Links','Ikuti Kami':'Follow Us','Daftar PSB':'Apply','Penerimaan Santri Baru':'Student Admissions','Video Sekolah':'School Videos','Hak cipta dilindungi.':'All rights reserved.','Profil Pesantren':'School Profile','Visi & Misi':'Vision & Mission','Muassis (Pendiri)':'Founders','Belum ada data muassis.':'No founder data yet.','Semua':'All','Pimpinan Pesantren':'School Leadership','Bendahara & Keuangan':'Treasury & Finance','Sekretariat & Humas':'Secretariat & PR','Daftar Pimpinan':'Leadership List','Pimpinan & Struktur':'Leadership & Structure','Kesantrian':'Student Life','Layanan':'Services'
+  'Telepon / WhatsApp:':'Phone / WhatsApp:','Tautan':'Links','Ikuti Kami':'Follow Us','Daftar PSB':'Apply','Penerimaan Santri Baru':'Student Admissions','Video Sekolah':'School Videos','Hak cipta dilindungi.':'All rights reserved.','Profil Pesantren':'School Profile','Visi & Misi':'Vision & Mission','Brosur':'Brochure','Brosur belum tersedia.':'Brochure not available yet.','Muassis (Pendiri)':'Founders','Belum ada data muassis.':'No founder data yet.','Semua':'All','Pimpinan Pesantren':'School Leadership','Bendahara & Keuangan':'Treasury & Finance','Sekretariat & Humas':'Secretariat & PR','Daftar Pimpinan':'Leadership List','Pimpinan & Struktur':'Leadership & Structure','Kesantrian':'Student Life','Layanan':'Services'
 };
 function tr(root) {
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -710,6 +726,83 @@ async function muassisAdmin() {
   };
   pv(); list();
 }
+// ---- brosur flipbook ----
+const PDFJS_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js', PDFJS_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js', FLIP_SRC = 'https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js';
+const loadScript = src => new Promise((res, rej) => {
+  if (document.querySelector(`script[data-src="${src}"]`)?.dataset.ok) return res();
+  const s = document.querySelector(`script[data-src="${src}"]`) || Object.assign(document.createElement('script'), {src});
+  s.dataset.src = src; s.addEventListener('load', () => { s.dataset.ok = 1; res(); }); s.addEventListener('error', () => rej(new Error('gagal memuat ' + src)));
+  if (!s.parentNode) document.head.appendChild(s);
+});
+function brosurHTML(url) {
+  return `<div class="bks"><div class="bkl" id="bkl"><span class="sp"></span><b id="bkt">Menyiapkan brosur…</b></div>
+  <div class="bkw"><div id="bk"></div></div>
+  <div class="bkc" id="bkc" hidden><button type="button" id="bkp" aria-label="Halaman sebelumnya">&#8249;</button><span id="bki">1</span><button type="button" id="bkn" aria-label="Halaman berikutnya">&#8250;</button><button type="button" id="bkf" aria-label="Layar penuh" hidden>&#x26F6;</button><a class="btn" id="bkd" href="${safe(url)}" target="_blank" rel="noopener">Unduh PDF</a></div></div>
+  <p class="szn">Klik atau geser pojok halaman untuk membalik. Di HP, geser ke kiri atau kanan.</p>`;
+}
+async function brosurInit(url) {
+  const bk = $('#bk'), ld = $('#bkl'), tx = $('#bkt');
+  const fail = m => { if (ld) ld.innerHTML = `<b>${m}</b><a class="btn" href="${safe(url)}" target="_blank" rel="noopener">Buka PDF langsung</a>`; };
+  try {
+    await Promise.all([loadScript(PDFJS_SRC), loadScript(FLIP_SRC)]);
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+    const pdf = await pdfjsLib.getDocument({url}).promise, n = Math.min(pdf.numPages, 80);
+    const p1 = await pdf.getPage(1), v1 = p1.getViewport({scale: 1}), sc = 820 / v1.width;
+    const W = 820, H = Math.round(v1.height * sc), nodes = [];
+    for (let i = 1; i <= n; i++) {
+      if (!document.body.contains(bk)) return;
+      tx.textContent = `Memuat halaman ${i} dari ${n}…`;
+      const pg = i === 1 ? p1 : await pdf.getPage(i), vp = pg.getViewport({scale: W / pg.getViewport({scale: 1}).width});
+      const cv = document.createElement('canvas'); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+      const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height);
+      await pg.render({canvasContext: cx, viewport: vp}).promise;
+      const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', .9));
+      const d = document.createElement('div'); d.className = 'bpg'; if (i === 1 || i === n) d.dataset.density = 'hard';
+      const im = document.createElement('img'); im.src = URL.createObjectURL(blob); im.alt = `Halaman ${i}`; im.draggable = false; d.appendChild(im); nodes.push(d);
+    }
+    if (!document.body.contains(bk)) return;
+    if (window._pf) { try { window._pf.destroy(); } catch (_) {} }
+    const pf = new St.PageFlip(bk, {width: W, height: H, size: 'stretch', minWidth: 240, maxWidth: 560, minHeight: 300, maxHeight: 820, showCover: true, usePortrait: true, mobileScrollSupport: false, drawShadow: true, maxShadowOpacity: .45, flippingTime: 850, autoSize: true});
+    window._pf = pf; pf.loadFromHTML(nodes); ld.hidden = true; $('#bkc').hidden = false;
+    const upd = () => { $('#bki').textContent = `${pf.getCurrentPageIndex() + 1} / ${n}`; };
+    pf.on('flip', upd); upd();
+    $('#bkp').onclick = () => pf.flipPrev(); $('#bkn').onclick = () => pf.flipNext();
+    const stage = $('.bks');
+    if (document.fullscreenEnabled) { const f = $('#bkf'); f.hidden = false; f.onclick = () => document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen(); }
+    const key = e => { if (!document.body.contains(bk)) return removeEventListener('keydown', key); if (e.key === 'ArrowRight') pf.flipNext(); if (e.key === 'ArrowLeft') pf.flipPrev(); };
+    addEventListener('keydown', key);
+  } catch (e) { console.error(e); fail('Brosur tidak bisa dimuat.'); }
+}
+async function brosurAdmin() {
+  const box = $('#bsa'); if (!box) return;
+  const paint = () => {
+    const u = S.brosur_pdf;
+    box.innerHTML = `<p>${u ? `Brosur saat ini: <a href="${safe(u)}" target="_blank" rel="noopener">buka PDF</a>` : 'Belum ada brosur.'}</p>
+      <form id="bsf"><label>Judul halaman (boleh dikosongkan, bawaan: Brosur)<input name="judul" value="${esc(S.brosur_judul || '')}"></label>
+      <label>Berkas PDF brosur (maks. 50 MB)<input type="file" name="file" accept="application/pdf"></label>
+      <p><button class="btn">Simpan brosur</button> ${u ? '<button type="button" class="btn o" id="bsd">Hapus brosur</button>' : ''}</p></form>`;
+    $('#bsf').onsubmit = async e => {
+      e.preventDefault(); const f = e.target.elements.file.files[0], btn = e.submitter; let url = S.brosur_pdf || '';
+      if (f && f.size > 50 * 1024 * 1024) return alert('Ukuran PDF melebihi 50 MB. Kecilkan dulu PDF-nya.');
+      btn.disabled = true;
+      if (f) {
+        const n = `brosur-${Date.now()}.pdf`, up = await sb.storage.from('media').upload(n, f, {contentType: 'application/pdf'});
+        if (up.error) { btn.disabled = false; return alert('Gagal unggah PDF: ' + up.error.message); }
+        url = sb.storage.from('media').getPublicUrl(n).data.publicUrl;
+      }
+      const rows = [{key: 'brosur_pdf', value: url}, {key: 'brosur_judul', value: e.target.elements.judul.value}];
+      const {error} = await sb.from('settings').upsert(rows); btn.disabled = false;
+      if (error) return alert('Gagal menyimpan: ' + error.message);
+      rows.forEach(r => S[r.key] = r.value); paint(); alert('Brosur tersimpan.');
+    };
+    const d = $('#bsd'); if (d) d.onclick = async () => {
+      if (!confirm('Hapus brosur dari situs?')) return;
+      const {error} = await sb.from('settings').upsert([{key: 'brosur_pdf', value: ''}]);
+      if (error) return alert('Gagal menghapus: ' + error.message); S.brosur_pdf = ''; paint();
+    };
+  };
+  paint();
+}
 async function route0() {
   const [r, id] = (location.hash.slice(1) || 'beranda').split('/');
   const hs = location.hash || '#beranda';
@@ -723,7 +816,8 @@ async function route0() {
   wa = wa ? wa[0].replace(/\D/g, '').replace(/^0/, '62') : '';
   $('#foot').innerHTML = `<div class="fgrid">
     <div><div class="fbrand"><img src="logo.png" alt="">Pesantren Terpadu Serambi Mekkah</div><p>${esc(c('footer_tagline'))}</p>${bd.length ? `<div class="badges">${bd.map(b => `<span>${esc(b)}</span>`).join('')}</div>` : ''}</div>
-    <div class="flinks"><h4>Tautan</h4><a href="#tentang">Tentang Kami</a><a href="#psb">Penerimaan Santri Baru</a><a href="#berita">Berita</a><a href="#galeri">Galeri</a><a href="#video">Video Sekolah</a><a href="#perpustakaan">Perpustakaan</a><a href="#pembayaran">Pembayaran</a><a href="#kontak">Kontak</a></div>
+    <div class="flinks"><h4>Tautan</h4><a href="#tentang">Tentang Kami</a><a href="#psb">Penerimaan Santri Baru</a><a href="#berita">Berita</a><a href="#galeri">Galeri</a><a href="#video">Video Sekolah</a><a href="#perpustakaan">Perpustakaan</a>
+      <a href="#brosur">Brosur</a><a href="#pembayaran">Pembayaran</a><a href="#kontak">Kontak</a></div>
     <div><h4>Kontak</h4><div class="fc">${ICON.pin}<span>${nl(c('alamat'))}</span></div>${tl.map(x => `<div class="fc">${ICON.tel}<span>${esc(x)}</span></div>`).join('')}${S.email ? `<div class="fc">${ICON.mail}<a href="mailto:${esc(S.email)}" style="color:inherit">${esc(S.email)}</a></div>` : ''}</div>
     <div><h4>Ikuti Kami</h4>${soc ? `<div class="soc">${soc}</div>` : ''}<a class="btn pill pulse" href="#psb">Daftar PSB ${ICON.arrow}</a></div>
   </div>
@@ -789,6 +883,10 @@ async function route0() {
       rf.outerHTML = '<p class="note">Terima kasih, pendaftaran sudah kami terima. Panitia akan menghubungi wali melalui nomor yang diisi.</p>';
       tr($('#app'));
     };
+  } else if (r === 'brosur') {
+    const bu = S.brosur_pdf;
+    A.innerHTML = `<section class="wrap"><h2>${esc(S.brosur_judul || 'Brosur')}</h2>${bu ? brosurHTML(bu) : '<p>Brosur belum tersedia.</p>'}</section>`;
+    if (bu) brosurInit(bu);
   } else if (r === 'muassis') {
     const {data: mr} = ok ? await sb.from('muassis').select('*').order('urutan').order('created_at') : {};
     const para = t => String(t || '').split(/\n{1,}/).map(x => x.trim()).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join('');
@@ -834,7 +932,7 @@ async function adminPage() {
     return;
   }
   const ps = await posts();
-  const TABS = [['isi', 'Isi Situs'], ['berita', 'Berita'], ['media', 'Galeri & Media'], ['struktur', 'Struktur'], ['muassis', 'Muassis'], ['psb', 'Pendaftar PSB']];
+  const TABS = [['isi', 'Isi Situs'], ['berita', 'Berita'], ['media', 'Galeri & Media'], ['struktur', 'Struktur'], ['muassis', 'Muassis'], ['brosur', 'Brosur'], ['psb', 'Pendaftar PSB']];
   const GRP = [['Beranda', ['hero_title', 'hero_sub', 'statistik']], ['Tentang', ['tentang', 'sejarah', 'visi', 'misi']], ['Kontak', ['alamat', 'telepon', 'email', 'whatsapp']], ['Layanan', ['psb_info', 'donasi']], ['Footer & Sosmed', ['footer_tagline', 'badges', 'facebook', 'instagram', 'youtube', 'tiktok']]];
   const gOf = k => { const i = GRP.findIndex(g => g[1].includes(k)); return i < 0 ? 0 : i; };
   A.innerHTML = `<section class="wrap adm"><div class="bar"><h2>Panel admin</h2><button id="out" class="btn o">Keluar</button></div>
@@ -868,6 +966,7 @@ async function adminPage() {
       <label>Urutan tampil (angka kecil tampil lebih dulu)<input type="number" name="urutan" value="0"></label>
       <p><button class="btn">Simpan</button> <button type="button" class="btn o" id="mc" hidden>Batal ubah</button></p></form></div>
     <div><h3>Daftar muassis</h3><div class="scr" id="ml"></div></div></div></div>
+  <div class="tp" data-tp="brosur"><div id="bsa"></div></div>
   <div class="tp" data-tp="psb"><p><button type="button" id="csv" class="btn o">Unduh CSV</button></p><div class="scr tall" id="pl"></div></div></section>`;
   const tab = t => { adminTab = t; A.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); A.querySelectorAll('.tp').forEach(p => p.hidden = p.dataset.tp !== t); };
   A.querySelectorAll('.tabs button').forEach(b => b.onclick = () => tab(b.dataset.t));
@@ -877,6 +976,7 @@ async function adminPage() {
 
   strukturAdmin();
   muassisAdmin();
+  brosurAdmin();
   $('#out').onclick = async () => { await sb.auth.signOut(); user = null; route(); };
 
   const xlist = async () => {
