@@ -812,16 +812,16 @@ async function adminPage() {
   const gOf = k => { const i = GRP.findIndex(g => g[1].includes(k)); return i < 0 ? 0 : i; };
   A.innerHTML = `<section class="wrap adm"><div class="bar"><h2>Panel admin</h2><button id="out" class="btn o">Keluar</button></div>
   <div class="tabs" role="tablist">${TABS.map(t => `<button type="button" role="tab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>
-  <div class="tp" data-p="isi"><div class="chips">${GRP.map((g, i) => `<button type="button" data-g="${i}">${g[0]}</button>`).join('')}</div>
+  <div class="tp" data-tp="isi"><div class="chips">${GRP.map((g, i) => `<button type="button" data-g="${i}">${g[0]}</button>`).join('')}</div>
     <form id="sf">${Object.keys(DEF).map(k => `<label data-g="${gOf(k)}">${LBL[k]}<textarea name="${k}" rows="${LONG.includes(k) ? 6 : 2}">${esc(S[k])}</textarea></label>`).join('')}<p><button class="btn">Simpan isi situs</button></p></form></div>
-  <div class="tp" data-p="berita"><div class="two"><div><h3>Tulis berita</h3>
+  <div class="tp" data-tp="berita"><div class="two"><div><h3>Tulis berita</h3>
     <form id="pf"><input type="hidden" name="pid"><input type="hidden" name="image_url">
       <label>Judul<input name="title" required></label>
       <label>Foto (boleh kosong)<input type="file" name="file" accept="image/*"></label>
       <label>Isi berita<textarea name="body" rows="7" required></textarea></label>
       <p><button class="btn">Terbitkan berita</button></p></form></div>
     <div><h3>Daftar berita</h3><div class="scr">${ps.map(p => `<div class="row"><span>${esc(p.title)}</span><span><a href="#" data-e="${p.id}">Edit</a> | <a href="#" data-d="${p.id}">Hapus</a></span></div>`).join('') || '<p>Belum ada berita.</p>'}</div></div></div></div>
-  <div class="tp" data-p="media"><div class="two"><div><h3>Tambah galeri, video, ekskul, prestasi</h3>
+  <div class="tp" data-tp="media"><div class="two"><div><h3>Tambah galeri, video, ekskul, prestasi</h3>
     <form id="xf"><label>Jenis<select name="type">${Object.keys(T).map(k => `<option value="${k}">${T[k]}</option>`).join('')}</select></label>
       <label>Judul atau keterangan<input name="title" required></label>
       <label>Foto (wajib untuk galeri; untuk video jadi thumbnail; lainnya boleh kosong)<input type="file" name="file" accept="image/*"></label>
@@ -829,8 +829,8 @@ async function adminPage() {
       <label>Deskripsi (untuk ekskul, prestasi, perpustakaan)<textarea name="body" rows="3"></textarea></label>
       <p><button class="btn">Tambah</button></p></form></div>
     <div><h3>Data yang sudah ada</h3><div class="scr" id="xl"></div></div></div></div>
-  <div class="tp" data-p="struktur"><p class="mh">Klik salah satu posisi untuk mengubah nama, jabatan, dan foto.</p><div class="scr tall" id="stl"></div></div>
-  <div class="tp" data-p="muassis"><div class="two"><div><h3 id="mft">Tambah muassis</h3>
+  <div class="tp" data-tp="struktur"><p class="mh">Klik salah satu posisi untuk mengubah nama, jabatan, dan foto.</p><div class="scr tall" id="stl"></div></div>
+  <div class="tp" data-tp="muassis"><div class="two"><div><h3 id="mft">Tambah muassis</h3>
     <form id="mf"><input type="hidden" name="id">
       <div class="edp"><span class="sth big rect" id="mp"></span><div class="edb"><button type="button" class="btn o" id="mfb">Pilih foto…</button><button type="button" class="btn o" id="mfr">Atur posisi</button><button type="button" class="btn o" id="mfd">Hapus foto</button></div></div><input type="file" id="mfi" accept="image/*" hidden>
       <label>Nama lengkap<input name="nama" required></label>
@@ -841,8 +841,8 @@ async function adminPage() {
       <label>Urutan tampil (angka kecil tampil lebih dulu)<input type="number" name="urutan" value="0"></label>
       <p><button class="btn">Simpan</button> <button type="button" class="btn o" id="mc" hidden>Batal ubah</button></p></form></div>
     <div><h3>Daftar muassis</h3><div class="scr" id="ml"></div></div></div></div>
-  <div class="tp" data-p="psb"><p><button type="button" id="csv" class="btn o">Unduh CSV</button></p><div class="scr tall" id="pl"></div></div></section>`;
-  const tab = t => { adminTab = t; A.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); A.querySelectorAll('.tp').forEach(p => p.hidden = p.dataset.p !== t); };
+  <div class="tp" data-tp="psb"><p><button type="button" id="csv" class="btn o">Unduh CSV</button></p><div class="scr tall" id="pl"></div></div></section>`;
+  const tab = t => { adminTab = t; A.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); A.querySelectorAll('.tp').forEach(p => p.hidden = p.dataset.tp !== t); };
   A.querySelectorAll('.tabs button').forEach(b => b.onclick = () => tab(b.dataset.t));
   const grp = i => { A.querySelectorAll('.chips button').forEach(b => b.classList.toggle('on', +b.dataset.g === i)); A.querySelectorAll('#sf label').forEach(l => l.classList.toggle('gh', +l.dataset.g !== i)); };
   A.querySelectorAll('.chips button').forEach(b => b.onclick = () => grp(+b.dataset.g));
@@ -855,7 +855,7 @@ async function adminPage() {
   const xlist = async () => {
     const {data} = await sb.from('items').select('*').order('created_at', {ascending:false});
     $('#xl').innerHTML = (data || []).map(x => `<div class="row"><span>${esc(T[x.type])}: ${esc(x.title)}</span><a href="#" data-x="${x.id}">Hapus</a></div>`).join('') || '<p>Belum ada data.</p>';
-    document.querySelectorAll('[data-x]').forEach(a => a.onclick = async ev => {
+    $('#xl').querySelectorAll('[data-x]').forEach(a => a.onclick = async ev => {
       ev.preventDefault();
       if (!confirm('Hapus data ini?')) return;
       const {error} = await sb.from('items').delete().eq('id', a.dataset.x);
@@ -885,7 +885,7 @@ async function adminPage() {
     const {data} = await sb.from('pendaftar').select('*').order('created_at', {ascending:false});
     pd = data || [];
     $('#pl').innerHTML = pd.map(x => `<div class="row"><span><b>${esc(x.nama)}</b> (${esc(x.jenjang)}), wali: ${esc(x.nama_wali)}, ${esc(x.hp_wali)}</span><a href="#" data-p="${x.id}">Hapus</a></div>`).join('') || '<p>Belum ada pendaftar.</p>';
-    document.querySelectorAll('[data-p]').forEach(a => a.onclick = async ev => {
+    $('#pl').querySelectorAll('[data-p]').forEach(a => a.onclick = async ev => {
       ev.preventDefault();
       if (!confirm('Hapus pendaftar ini?')) return;
       const {error} = await sb.from('pendaftar').delete().eq('id', a.dataset.p);
