@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ptserambimekkah.github.io/SerambiMekkah/sitemap.xml
+Sitemap: https://ptserambimekkah.github.io/sitemap.xml
