@@ -168,9 +168,72 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 .szn{font-size:.9rem;color:var(--m);margin:10px 0 18px}
 .strow{border:1px solid #cfdad2;border-radius:10px;padding:10px;margin:8px 0;background:#fff}
 .stg{display:flex;gap:10px;align-items:flex-start;margin:6px 0}.stg>div{flex:1}.stg input{margin:2px 0}
-.sth{width:54px;height:54px;border-radius:50%;background:#e8eef0;overflow:hidden;flex:none}.sth img{width:100%;height:100%;object-fit:cover;object-position:top}
 .inl{display:inline-flex;gap:6px;align-items:center;font-weight:400}
 @media(prefers-reduced-motion:reduce){.szi{transition:none}}
+/* ===== tampilan sinematik ===== */
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;background:radial-gradient(38% 34% at 14% 18%,rgba(21,104,58,.20),transparent 70%),radial-gradient(34% 38% at 86% 24%,rgba(201,151,28,.18),transparent 70%),radial-gradient(44% 40% at 56% 92%,rgba(21,104,58,.15),transparent 70%);animation:aur 26s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%2315683a' stroke-width='1.2'%3E%3Crect x='20' y='20' width='40' height='40'/%3E%3Crect x='20' y='20' width='40' height='40' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3C/svg%3E") 0 0/80px 80px;animation:pat 60s linear infinite}
+@keyframes aur{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(3%,2%,0) scale(1.08)}100%{transform:translate3d(-3%,4%,0) scale(1.02)}}
+.pgin{animation:pgin .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes pgin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 80% at 20% 20%,rgba(255,255,255,.10),transparent 60%),radial-gradient(50% 70% at 85% 80%,rgba(201,151,28,.24),transparent 60%);animation:aur2 14s ease-in-out infinite alternate}
+@keyframes aur2{from{transform:translateX(-4%) scale(1)}to{transform:translateX(4%) scale(1.12)}}
+.hero img{animation:flt 6s ease-in-out infinite}
+@keyframes flt{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.pbn{position:relative;overflow:hidden;color:#fff;text-align:center;padding:62px 20px 96px;background:linear-gradient(120deg,var(--gd),#0f5a33 55%,#0c3b22);background-size:200% 200%;animation:grad 14s ease-in-out infinite alternate;clip-path:ellipse(78% 100% at 50% 0)}
+@keyframes grad{from{background-position:0 50%}to{background-position:100% 50%}}
+.pbn::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.08;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='white' stroke-width='1.2'%3E%3Crect x='20' y='20' width='40' height='40'/%3E%3Crect x='20' y='20' width='40' height='40' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3C/svg%3E") 0 0/80px 80px;animation:pat 40s linear infinite}
+.pbn>div{position:relative;z-index:1}
+.pbn small{display:inline-flex;gap:8px;align-items:center;color:#cfe3d5;font-weight:700;letter-spacing:.04em;opacity:0;animation:ttl .8s .1s forwards}
+.pbn small a{color:var(--y);text-decoration:none}
+.pbn h1{margin:.25em 0 0;font-size:clamp(2.1rem,5.4vw,3.4rem);color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.35);opacity:0;animation:ttl .9s .2s forwards}
+.pbn h1::after{content:"";display:block;width:110px;height:3px;margin:16px auto 0;border-radius:3px;background:linear-gradient(90deg,transparent,var(--y),transparent);background-size:200% 100%;animation:shine 3s linear infinite}
+@keyframes ttl{from{opacity:0;transform:translateY(22px);letter-spacing:.08em}to{opacity:1;transform:none;letter-spacing:0}}
+@keyframes shine{from{background-position:200% 0}to{background-position:-200% 0}}
+.pbn+.wrap{width:calc(100% - 24px);max-width:1050px;margin:-58px auto 34px;position:relative;z-index:2;background:rgba(255,255,255,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8);border-radius:22px;box-shadow:0 24px 54px rgba(12,59,34,.17);padding:34px 28px}
+.news a.item,.vcard,.list>div,.stat{--mx:50%;--my:50%}
+.news a.item{background:radial-gradient(260px circle at var(--mx) var(--my),rgba(201,151,28,.0),transparent 70%),rgba(255,255,255,.78);border:1px solid rgba(21,104,58,.14);border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 8px 24px rgba(12,59,34,.08);transition:box-shadow .3s,translate .3s,background .3s}
+.news a.item:hover{background:radial-gradient(260px circle at var(--mx) var(--my),rgba(201,151,28,.20),transparent 70%),#fff;box-shadow:0 16px 36px rgba(12,59,34,.16);translate:0 -4px}
+.list>div{background:rgba(255,255,255,.72);border:1px solid rgba(21,104,58,.14);border-radius:14px;padding:16px 18px;margin:12px 0;transition:box-shadow .3s,translate .3s,background .3s}
+.list>div:hover{background:radial-gradient(260px circle at var(--mx) var(--my),rgba(201,151,28,.18),transparent 70%),#fff;box-shadow:0 14px 30px rgba(12,59,34,.14);translate:0 -3px}
+.stat{background:linear-gradient(160deg,#0f5a33,#0c3b22);border:1px solid rgba(201,151,28,.55);color:#fff;box-shadow:0 12px 28px rgba(12,59,34,.25)}
+.stat b{color:#e8c25a}.stat span{color:#cfe3d5}
+.stat:hover{background:radial-gradient(220px circle at var(--mx) var(--my),rgba(232,194,90,.28),transparent 70%),linear-gradient(160deg,#0f5a33,#0c3b22)}
+.gal figure{border-radius:14px;box-shadow:0 8px 22px rgba(12,59,34,.14);transition:box-shadow .3s,translate .3s}.gal figure:hover{box-shadow:0 18px 40px rgba(12,59,34,.25);translate:0 -5px}
+.gal img{border-radius:14px 14px 0 0}.gal figcaption{padding:8px 10px;background:rgba(255,255,255,.85)}
+.sli img{animation:kb 12s ease-in-out infinite alternate}
+@keyframes kb{from{scale:1}to{scale:1.06}}
+.btn{transition:filter .2s,translate .2s,box-shadow .2s}.btn:hover{translate:0 -2px;box-shadow:0 10px 22px rgba(201,151,28,.35)}
+input,textarea,select{transition:border-color .2s,box-shadow .2s}input:focus,textarea:focus,select:focus{border-color:var(--g);box-shadow:0 0 0 4px rgba(21,104,58,.15)}
+footer{position:relative;overflow:hidden}footer::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='white' stroke-width='1.2'%3E%3Crect x='20' y='20' width='40' height='40'/%3E%3Crect x='20' y='20' width='40' height='40' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3C/svg%3E") 0 0/80px 80px;animation:pat 60s linear infinite}
+footer>*{position:relative}
+/* admin bertab */
+.adm{max-width:1180px;overflow-x:hidden}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px;position:sticky;top:64px;z-index:4;background:rgba(244,247,242,.92);backdrop-filter:blur(8px);padding:8px 0}
+.tabs button,.chips button{border:1px solid #cfdad2;background:#fff;color:var(--t);font:700 .9rem 'Nunito Sans',sans-serif;padding:9px 16px;border-radius:99px;cursor:pointer;transition:background .2s,color .2s}
+.tabs button.on,.chips button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.chips button{padding:6px 14px;font-size:.85rem}
+.gh{display:none!important}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.scr{max-height:62vh;overflow-y:auto;overflow-x:hidden;border:1px solid #cfdad2;border-radius:12px;background:#fff;padding:4px 12px}.scr.tall{max-height:70vh}
+.row span{min-width:0;overflow-wrap:anywhere}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;padding:8px 0}
+.sc2{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;border:1px solid #cfdad2;background:#fff;border-radius:12px;padding:10px 6px;cursor:pointer;font:inherit;transition:box-shadow .2s,translate .2s}
+.sc2:hover{box-shadow:0 8px 20px rgba(12,59,34,.16);translate:0 -3px}
+.sc2 b{font-size:.78rem;line-height:1.25;max-height:2.5em;overflow:hidden}.sc2 small{font-size:.68rem;color:var(--m);line-height:1.2}
+.sth{width:54px;height:54px;border-radius:50%;background:#e1ece4;color:var(--g);display:flex;align-items:center;justify-content:center;font:700 1.4rem Amiri,serif;overflow:hidden;flex:none;border:3px solid var(--y)}
+.sth img{width:100%;height:100%;object-fit:cover}.sth.big{width:96px;height:96px}
+.mdl{position:fixed;inset:0;z-index:60;background:rgba(6,25,15,.62);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;animation:pgin .25s}
+.mb{background:#fff;border-radius:18px;padding:22px;width:min(420px,100%);max-height:92vh;overflow-y:auto;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.mh{color:var(--m);font-size:.9rem;margin:.2em 0 .8em}.mbtn{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+.crp{position:relative;width:280px;height:280px;margin:8px auto;border-radius:50%;overflow:hidden;background:#dfe6e1;touch-action:none;cursor:grab;border:4px solid var(--y);box-sizing:content-box}
+.crp.dr{cursor:grabbing}.crp img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;user-select:none;-webkit-user-drag:none;pointer-events:none}
+#crz{display:block;margin:12px auto 0;width:280px;padding:0}
+.edp{display:flex;gap:14px;align-items:center}.edb{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.edb .btn{padding:7px 14px;font-size:.9rem}
+.lb .mb{text-align:center}.lb .mb img{width:min(340px,100%);aspect-ratio:1;object-fit:cover;border-radius:50%;border:5px solid var(--y);margin:0 auto}
+.sz.z .df{pointer-events:auto;cursor:zoom-in}
+@media(max-width:760px){.two{grid-template-columns:1fr}.scr{max-height:46vh}.tabs{top:56px}.pbn{padding:44px 16px 80px}.pbn+.wrap{padding:24px 16px}}
+@media(prefers-reduced-motion:reduce){body::before,body::after,.hero::before,.hero img,.pbn,.pbn::after,.pbn small,.pbn h1,.pbn h1::after,.sli img,footer::before,.pgin{animation:none!important}.pbn small,.pbn h1{opacity:1}}
 </style>
 </head>
 <body>
@@ -331,8 +394,17 @@ function tr(root) {
     n.nodeValue = lang === 'en' && k ? n._o.replace(k, EN[k]) : n._o;
   }
 }
+function banner() {
+  const w = $('#app .wrap'), h = w && w.querySelector('h2');
+  if (!h || $('#app .hero') || $('#app .adm') || $('#app .pbn')) return;
+  const b = document.createElement('section'); b.className = 'pbn';
+  b.innerHTML = `<i class="blob b1"></i><i class="blob b2"></i><div><small><a href="#beranda">Beranda</a><span>›</span><span>${h.textContent}</span></small><h1>${h.innerHTML}</h1></div>`;
+  h.remove(); w.parentNode.insertBefore(b, w);
+}
 async function route() {
   await route0();
+  banner();
+  const A_ = $('#app'); A_.classList.remove('pgin'); void A_.offsetWidth; A_.classList.add('pgin');
   document.documentElement.lang = lang;
   $('#lg').textContent = lang === 'en' ? 'ID' : 'EN';
   if (!location.hash.startsWith('#admin')) { tr(document.body); anim(); tilt(); }
@@ -402,7 +474,7 @@ function strukturHTML(db) {
     if (s.c) {
       const [cx, cy, R] = s.c, rg = R * .76, rp = R * .62;
       o += `<i class="pb" style="${P(cx, y0)};${Z(x1 - cx, h)}"></i><i class="dc" style="${P(cx - R, cy - R)};${Z(2 * R, 2 * R)}"></i><i class="dg" style="${P(cx - rg, cy - rg)};${Z(2 * rg, 2 * rg)}"></i>`;
-      o += foto ? `<img class="df" src="${safe(foto)}" alt="" loading="lazy" style="${P(cx - rp, cy - rp)};${Z(2 * rp, 2 * rp)}">` : `<i class="dp" style="${P(cx - rp, cy - rp)};${Z(2 * rp, 2 * rp)}"></i>`;
+      o += foto ? `<img class="df" src="${safe(foto)}" alt="${esc(nama)}" data-n="${esc(nama)}" data-j="${esc(jab)}" loading="lazy" style="${P(cx - rp, cy - rp)};${Z(2 * rp, 2 * rp)}">` : `<i class="dp" style="${P(cx - rp, cy - rp)};${Z(2 * rp, 2 * rp)}"></i>`;
     } else o += `<i class="pb" style="${P(x0, y0)};${Z(x1 - x0, h)}"></i>`;
     const tx0 = s.c ? s.c[0] + s.c[2] * .95 : x0, tx1 = x1 - h * .3;
     o += `<div class="pt${s.t ? ' ' + s.t : ''}${s.w ? ' w' : ''}" style="${P(tx0, y0)};${Z(tx1 - tx0, h)};--n:${s.f[0]};--j:${s.f[1]}"><b>${esc(nama)}</b>${jab ? `<em>${esc(jab)}</em>` : ''}</div>`;
@@ -432,6 +504,13 @@ function strukturInit() {
     im.style.transform = `translate(${W / 2 - (x + w / 2) * W * k}px,${H / 2 - (y + h / 2) * H * k}px) scale(${k})`;
   };
   const pick = i => { cur = i; apply(); };
+  $$('.df').forEach(im => im.onclick = e => {
+    if (cur < 0) return; e.stopPropagation();
+    const m = document.createElement('div'); m.className = 'mdl lb';
+    m.innerHTML = `<div class="mb"><img src="${safe(im.src)}" alt=""><h3>${esc(im.dataset.n)}</h3><p class="mh">${esc(im.dataset.j || '')}</p><div class="mbtn"><button type="button" class="btn">Tutup</button></div></div>`;
+    m.onclick = ev => { if (ev.target === m || ev.target.closest('button')) m.remove(); };
+    document.body.appendChild(m);
+  });
   $$('.szc button').forEach(b => b.onclick = () => pick(+b.dataset.i));
   $$('.hz').forEach(b => b.onclick = e => { e.stopPropagation(); pick(+b.dataset.i); });
   box.onclick = () => { if (cur >= 0) pick(-1); };
@@ -439,38 +518,92 @@ function strukturInit() {
   addEventListener('resize', rs);
   szFit(); if (document.fonts) document.fonts.ready.then(szFit);
 }
-// admin: kelola isi bagan
+// ---- foto: atur posisi & zoom sebelum diunggah ----
+function cropPhoto(src) {
+  return new Promise(res => {
+    const m = document.createElement('div'); m.className = 'mdl';
+    m.innerHTML = `<div class="mb"><h3>Atur foto</h3><p class="mh">Geser foto dengan jari atau mouse, lalu perbesar dengan penggeser sampai wajah berada di tengah lingkaran.</p>
+      <div class="crp" id="crp"><img alt=""></div><input type="range" id="crz" min="100" max="400" value="100" aria-label="Perbesar">
+      <div class="mbtn"><button type="button" class="btn o" id="crx">Batal</button><button type="button" class="btn" id="cry">Pakai foto ini</button></div></div>`;
+    document.body.appendChild(m);
+    const box = m.querySelector('#crp'), im = box.querySelector('img'), z = m.querySelector('#crz'), V = 280;
+    const url = typeof src === 'string' ? src : URL.createObjectURL(src);
+    let sc = 1, x = 0, y = 0, nw = 1, nh = 1, ready = false;
+    const fit = () => Math.max(V / nw, V / nh);
+    const draw = () => { x = Math.min(0, Math.max(V - nw * sc, x)); y = Math.min(0, Math.max(V - nh * sc, y)); im.style.width = nw * sc + 'px'; im.style.height = nh * sc + 'px'; im.style.transform = `translate(${x}px,${y}px)`; };
+    const zoom = v => { const cx = (V / 2 - x) / sc, cy = (V / 2 - y) / sc; sc = fit() * v / 100; x = V / 2 - cx * sc; y = V / 2 - cy * sc; draw(); };
+    const done = b => { m.remove(); if (typeof src !== 'string') URL.revokeObjectURL(url); res(b); };
+    im.crossOrigin = 'anonymous';
+    im.onload = () => { nw = im.naturalWidth; nh = im.naturalHeight; sc = fit(); x = (V - nw * sc) / 2; y = (V - nh * sc) / 2; ready = true; draw(); };
+    im.onerror = () => { alert('Foto tidak bisa dibuka.'); done(null); };
+    im.src = url;
+    z.oninput = () => zoom(+z.value);
+    box.addEventListener('wheel', e => { e.preventDefault(); z.value = Math.min(400, Math.max(100, +z.value - e.deltaY / 4)); zoom(+z.value); }, {passive: false});
+    let drag = null;
+    box.onpointerdown = e => { drag = {px: e.clientX, py: e.clientY, x, y}; box.setPointerCapture(e.pointerId); box.classList.add('dr'); };
+    box.onpointermove = e => { if (!drag) return; x = drag.x + e.clientX - drag.px; y = drag.y + e.clientY - drag.py; draw(); };
+    box.onpointerup = box.onpointercancel = () => { drag = null; box.classList.remove('dr'); };
+    m.querySelector('#crx').onclick = () => done(null);
+    m.querySelector('#cry').onclick = () => {
+      if (!ready) return;
+      const c = document.createElement('canvas'); c.width = c.height = 600;
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 600, 600); g.imageSmoothingQuality = 'high';
+      g.drawImage(im, -x / sc, -y / sc, V / sc, V / sc, 0, 0, 600, 600);
+      try { c.toBlob(b => done(b), 'image/jpeg', .92); } catch (_) { alert('Foto ini tidak bisa diatur ulang, silakan pilih ulang dari berkas.'); done(null); }
+    };
+  });
+}
+const initial = t => esc((t || '?').trim().charAt(0).toUpperCase());
+// ---- admin struktur: kisi posisi, klik untuk mengubah ----
 async function strukturAdmin() {
   const box = $('#stl'); if (!box) return;
   const {data, error} = await sb.from('struktur').select('*');
   if (error) { box.innerHTML = '<p class="note">Tabel struktur belum ada. Jalankan setup7.sql di Supabase SQL Editor.</p>'; return; }
   const db = Object.fromEntries((data || []).map(r => [r.slot, r]));
-  box.innerHTML = SLOTS.map((s, i) => {
-    const r = db[s.k] || {}, nm = r.nama ?? s.n, jb = r.jabatan ?? s.j, ft = r.foto_url || '';
-    return `<form class="strow" data-k="${s.k}" data-foto="${esc(ft)}"><b>${i + 1}. ${esc(s.L)}</b>
-      <div class="stg"><span class="sth">${ft ? `<img src="${safe(ft)}" alt="">` : ''}</span>
-      <div><input name="nama" value="${esc(nm)}" placeholder="Nama"> ${s.t === 't' || s.t === 'm' ? '' : `<input name="jabatan" value="${esc(jb)}" placeholder="Jabatan">`}
-      ${s.c ? `<input type="file" name="file" accept="image/*"> <label class="inl"><input type="checkbox" name="hapus"> Hapus foto</label>` : ''}</div></div>
-      <button class="btn">Simpan</button></form>`;
-  }).join('');
-  box.querySelectorAll('.strow').forEach(f => f.onsubmit = async e => {
-    e.preventDefault();
-    const E = f.elements, k = f.dataset.k, file = E.file && E.file.files[0]; let foto = f.dataset.foto || null;
-    if (E.hapus && E.hapus.checked) foto = null;
-    if (file) {
-      const n = Date.now() + '-' + file.name.replace(/[^\w.]/g, '_');
-      const u = await sb.storage.from('media').upload(n, file);
-      if (u.error) return alert('Gagal unggah foto: ' + u.error.message);
-      foto = sb.storage.from('media').getPublicUrl(n).data.publicUrl;
+  const paint = () => {
+    box.innerHTML = `<div class="sg">${SLOTS.map((s, i) => {
+      const r = db[s.k] || {}, nm = r.nama ?? s.n, ft = r.foto_url;
+      return `<button type="button" class="sc2" data-i="${i}"><span class="sth">${ft ? `<img src="${safe(ft)}" alt="">` : s.c ? initial(nm) : '▭'}</span><b>${esc(nm)}</b><small>${esc(s.L)}</small></button>`;
+    }).join('')}</div>`;
+    box.querySelectorAll('.sc2').forEach(b => b.onclick = () => edit(SLOTS[+b.dataset.i]));
+  };
+  const edit = s => {
+    const r = db[s.k] || {}; let foto = r.foto_url || null, blob = null, prev = foto;
+    const m = document.createElement('div'); m.className = 'mdl';
+    m.innerHTML = `<form class="mb"><h3>${esc(s.L)}</h3>
+      ${s.c ? `<div class="edp"><span class="sth big" id="ep"></span><div class="edb"><button type="button" class="btn o" id="ef">Pilih foto…</button><button type="button" class="btn o" id="er">Atur posisi</button><button type="button" class="btn o" id="ed">Hapus foto</button></div></div><input type="file" id="efi" accept="image/*" hidden>` : ''}
+      <label>Nama<input name="nama" value="${esc(r.nama ?? s.n)}"></label>
+      ${s.t === 't' || s.t === 'm' ? '' : `<label>Jabatan<input name="jabatan" value="${esc(r.jabatan ?? s.j)}"></label>`}
+      <div class="mbtn"><button type="button" class="btn o" id="ex">Batal</button><button class="btn">Simpan</button></div></form>`;
+    document.body.appendChild(m);
+    const ep = m.querySelector('#ep'), show = () => { if (!ep) return; ep.innerHTML = blob ? `<img src="${URL.createObjectURL(blob)}" alt="">` : foto ? `<img src="${safe(foto)}" alt="">` : ''; };
+    show();
+    if (s.c) {
+      const fi = m.querySelector('#efi');
+      m.querySelector('#ef').onclick = () => fi.click();
+      fi.onchange = async () => { const f = fi.files[0]; fi.value = ''; if (!f) return; const b = await cropPhoto(f); if (b) { blob = b; foto = prev; show(); } };
+      m.querySelector('#er').onclick = async () => { const b = await cropPhoto(blob ? URL.createObjectURL(blob) : foto || ''); if (b) { blob = b; show(); } };
+      m.querySelector('#ed').onclick = () => { blob = null; foto = null; show(); };
     }
-    const slot = SLOTS.find(x => x.k === k), row = {slot: k, nama: E.nama.value, jabatan: E.jabatan ? E.jabatan.value : (slot.j || ''), foto_url: foto};
-    const {error: er} = await sb.from('struktur').upsert(row);
-    if (er) return alert('Gagal menyimpan: ' + er.message);
-    f.dataset.foto = foto || '';
-    f.querySelector('.sth').innerHTML = foto ? `<img src="${safe(foto)}" alt="">` : '';
-    if (E.file) E.file.value = ''; if (E.hapus) E.hapus.checked = false;
-    alert('Tersimpan.');
-  });
+    m.querySelector('#ex').onclick = () => m.remove();
+    m.querySelector('form').onsubmit = async e => {
+      e.preventDefault();
+      const E = e.target.elements, btn = e.submitter; btn.disabled = true;
+      let url = foto;
+      if (blob) {
+        const n = `struktur-${s.k}-${Date.now()}.jpg`;
+        const u = await sb.storage.from('media').upload(n, blob, {contentType: 'image/jpeg'});
+        if (u.error) { btn.disabled = false; return alert('Gagal unggah foto: ' + u.error.message); }
+        url = sb.storage.from('media').getPublicUrl(n).data.publicUrl;
+      }
+      const row = {slot: s.k, nama: E.nama.value, jabatan: E.jabatan ? E.jabatan.value : (s.j || ''), foto_url: url};
+      const {error: er} = await sb.from('struktur').upsert(row);
+      btn.disabled = false;
+      if (er) return alert('Gagal menyimpan: ' + er.message);
+      db[s.k] = row; m.remove(); paint();
+    };
+  };
+  paint();
 }
 async function route0() {
   const [r, id] = (location.hash.slice(1) || 'beranda').split('/');
@@ -574,6 +707,7 @@ async function route0() {
   }
 }
 
+let adminTab = 'isi';
 async function adminPage() {
   const A = $('#app');
   if (!ok) { A.innerHTML = '<section class="wrap"><h2>Admin</h2><p class="note">Supabase belum tersambung. Isi <b>CFG.url</b> dan <b>CFG.key</b> di bagian atas script pada index.html.</p></section>'; return; }
@@ -588,27 +722,35 @@ async function adminPage() {
     return;
   }
   const ps = await posts();
-  A.innerHTML = `<section class="wrap"><div class="bar"><h2>Panel admin</h2><button id="out" class="btn o">Keluar</button></div>
-  <h3>Isi situs</h3>
-  <form id="sf">${Object.keys(DEF).map(k => `<label>${LBL[k]}<textarea name="${k}" rows="${LONG.includes(k) ? 5 : 2}">${esc(S[k])}</textarea></label>`).join('')}<p><button class="btn">Simpan isi situs</button></p></form>
-  <h3>Tulis berita</h3>
-  <form id="pf"><input type="hidden" name="pid"><input type="hidden" name="image_url">
-    <label>Judul<input name="title" required></label>
-    <label>Foto (boleh kosong)<input type="file" name="file" accept="image/*"></label>
-    <label>Isi berita<textarea name="body" rows="8" required></textarea></label>
-    <p><button class="btn">Terbitkan berita</button></p></form>
-  <h3>Daftar berita</h3>
-  ${ps.map(p => `<div class="row"><span>${esc(p.title)}</span><span><a href="#" data-e="${p.id}">Edit</a> | <a href="#" data-d="${p.id}">Hapus</a></span></div>`).join('') || '<p>Belum ada berita.</p>'}
-  <h3>Galeri, video, ekskul, prestasi</h3>
-  <form id="xf"><label>Jenis<select name="type">${Object.keys(T).map(k => `<option value="${k}">${T[k]}</option>`).join('')}</select></label>
-    <label>Judul atau keterangan<input name="title" required></label>
-    <label>Foto (wajib untuk galeri; untuk video jadi thumbnail; lainnya boleh kosong)<input type="file" name="file" accept="image/*"></label>
-    <label>Link (YouTube untuk video, e-book untuk perpustakaan)<input name="url"></label>
-    <label>Deskripsi (untuk ekskul, prestasi, perpustakaan)<textarea name="body" rows="4"></textarea></label>
-    <p><button class="btn">Tambah</button></p></form>
-  <div id="xl"></div>
-  <h3>Struktur pimpinan</h3><details><summary>Ubah nama, jabatan, dan foto (28 posisi)</summary><div id="stl"></div></details>
-  <h3>Pendaftar PSB</h3><p><button type="button" id="csv" class="btn o">Unduh CSV</button></p><div id="pl"></div></section>`;
+  const TABS = [['isi', 'Isi Situs'], ['berita', 'Berita'], ['media', 'Galeri & Media'], ['struktur', 'Struktur'], ['psb', 'Pendaftar PSB']];
+  const GRP = [['Beranda', ['hero_title', 'hero_sub', 'statistik']], ['Tentang', ['tentang', 'sejarah', 'visi', 'misi']], ['Kontak', ['alamat', 'telepon', 'email', 'whatsapp']], ['Layanan', ['psb_info', 'donasi']], ['Footer & Sosmed', ['footer_tagline', 'badges', 'facebook', 'instagram', 'youtube', 'tiktok']]];
+  const gOf = k => { const i = GRP.findIndex(g => g[1].includes(k)); return i < 0 ? 0 : i; };
+  A.innerHTML = `<section class="wrap adm"><div class="bar"><h2>Panel admin</h2><button id="out" class="btn o">Keluar</button></div>
+  <div class="tabs" role="tablist">${TABS.map(t => `<button type="button" role="tab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>
+  <div class="tp" data-p="isi"><div class="chips">${GRP.map((g, i) => `<button type="button" data-g="${i}">${g[0]}</button>`).join('')}</div>
+    <form id="sf">${Object.keys(DEF).map(k => `<label data-g="${gOf(k)}">${LBL[k]}<textarea name="${k}" rows="${LONG.includes(k) ? 6 : 2}">${esc(S[k])}</textarea></label>`).join('')}<p><button class="btn">Simpan isi situs</button></p></form></div>
+  <div class="tp" data-p="berita"><div class="two"><div><h3>Tulis berita</h3>
+    <form id="pf"><input type="hidden" name="pid"><input type="hidden" name="image_url">
+      <label>Judul<input name="title" required></label>
+      <label>Foto (boleh kosong)<input type="file" name="file" accept="image/*"></label>
+      <label>Isi berita<textarea name="body" rows="7" required></textarea></label>
+      <p><button class="btn">Terbitkan berita</button></p></form></div>
+    <div><h3>Daftar berita</h3><div class="scr">${ps.map(p => `<div class="row"><span>${esc(p.title)}</span><span><a href="#" data-e="${p.id}">Edit</a> | <a href="#" data-d="${p.id}">Hapus</a></span></div>`).join('') || '<p>Belum ada berita.</p>'}</div></div></div></div>
+  <div class="tp" data-p="media"><div class="two"><div><h3>Tambah galeri, video, ekskul, prestasi</h3>
+    <form id="xf"><label>Jenis<select name="type">${Object.keys(T).map(k => `<option value="${k}">${T[k]}</option>`).join('')}</select></label>
+      <label>Judul atau keterangan<input name="title" required></label>
+      <label>Foto (wajib untuk galeri; untuk video jadi thumbnail; lainnya boleh kosong)<input type="file" name="file" accept="image/*"></label>
+      <label>Link (YouTube untuk video, e-book untuk perpustakaan)<input name="url"></label>
+      <label>Deskripsi (untuk ekskul, prestasi, perpustakaan)<textarea name="body" rows="3"></textarea></label>
+      <p><button class="btn">Tambah</button></p></form></div>
+    <div><h3>Data yang sudah ada</h3><div class="scr" id="xl"></div></div></div></div>
+  <div class="tp" data-p="struktur"><p class="mh">Klik salah satu posisi untuk mengubah nama, jabatan, dan foto.</p><div class="scr tall" id="stl"></div></div>
+  <div class="tp" data-p="psb"><p><button type="button" id="csv" class="btn o">Unduh CSV</button></p><div class="scr tall" id="pl"></div></div></section>`;
+  const tab = t => { adminTab = t; A.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); A.querySelectorAll('.tp').forEach(p => p.hidden = p.dataset.p !== t); };
+  A.querySelectorAll('.tabs button').forEach(b => b.onclick = () => tab(b.dataset.t));
+  const grp = i => { A.querySelectorAll('.chips button').forEach(b => b.classList.toggle('on', +b.dataset.g === i)); A.querySelectorAll('#sf label').forEach(l => l.classList.toggle('gh', +l.dataset.g !== i)); };
+  A.querySelectorAll('.chips button').forEach(b => b.onclick = () => grp(+b.dataset.g));
+  tab(adminTab); grp(0);
 
   strukturAdmin();
   $('#out').onclick = async () => { await sb.auth.signOut(); user = null; route(); };
@@ -730,6 +872,10 @@ $('#sheet').addEventListener('click', e => { if (e.target.closest('a') || e.targ
 $('#bb').addEventListener('click', e => { if (e.target.closest('a')) sheet(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') sheet(false); });
 addEventListener('hashchange', () => sheet(false));
+document.addEventListener('pointermove', e => {
+  const c = e.target.closest && e.target.closest('.news a.item,.vcard,.list>div,.stat,.strow,.sc2');
+  if (c) { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }
+}, {passive: true});
 window.addEventListener('hashchange', route);
 load().then(route);
 </script>
