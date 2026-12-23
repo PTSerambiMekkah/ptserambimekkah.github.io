@@ -793,8 +793,9 @@ async function brosurInit(url) {
     await Promise.all([loadScript(PDFJS_SRC), loadScript(FLIP_SRC)]);
     pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
     const pdf = await pdfjsLib.getDocument({url}).promise, n = Math.min(pdf.numPages, 80);
-    const p1 = await pdf.getPage(1), v1 = p1.getViewport({scale: 1}), sc = 820 / v1.width;
-    const W = 820, H = Math.round(v1.height * sc), nodes = [];
+    const p1 = await pdf.getPage(1), v1 = p1.getViewport({scale: 1}), land = v1.width > v1.height;
+    let mode = S.brosur_mode || 'auto'; if (mode === 'auto') mode = land ? 'single' : n <= 2 ? 'spread' : 'cover';
+    const W = land ? 1300 : 820, H = Math.round(v1.height * W / v1.width), nodes = [];
     for (let i = 1; i <= n; i++) {
       if (!document.body.contains(bk)) return;
       tx.textContent = `Memuat halaman ${i} dari ${n}…`;
@@ -803,12 +804,12 @@ async function brosurInit(url) {
       const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height);
       await pg.render({canvasContext: cx, viewport: vp}).promise;
       const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', .9));
-      const d = document.createElement('div'); d.className = 'bpg'; if (i === 1 || i === n) d.dataset.density = 'hard';
+      const d = document.createElement('div'); d.className = 'bpg'; if (mode === 'cover' && (i === 1 || i === n)) d.dataset.density = 'hard';
       const im = document.createElement('img'); im.src = URL.createObjectURL(blob); im.alt = `Halaman ${i}`; im.draggable = false; d.appendChild(im); nodes.push(d);
     }
     if (!document.body.contains(bk)) return;
     if (window._pf) { try { window._pf.destroy(); } catch (_) {} }
-    const pf = new St.PageFlip(bk, {width: W, height: H, size: 'stretch', minWidth: 240, maxWidth: 560, minHeight: 300, maxHeight: 820, showCover: true, usePortrait: true, mobileScrollSupport: false, drawShadow: true, maxShadowOpacity: .45, flippingTime: 850, autoSize: true});
+    const pf = new St.PageFlip(bk, {width: W, height: H, size: 'stretch', minWidth: mode === 'single' ? 5000 : S.brosur_hp2 ? 110 : 240, maxWidth: mode === 'single' ? 1100 : 560, minHeight: 200, maxHeight: 820, showCover: mode === 'cover', usePortrait: true, mobileScrollSupport: false, drawShadow: true, maxShadowOpacity: .45, flippingTime: 850, autoSize: true});
     window._pf = pf; pf.loadFromHTML(nodes); ld.hidden = true; $('#bkc').hidden = false;
     const upd = () => { $('#bki').textContent = `${pf.getCurrentPageIndex() + 1} / ${n}`; };
     pf.on('flip', upd); upd();
@@ -826,6 +827,9 @@ async function brosurAdmin() {
     box.innerHTML = `<p>${u ? `Brosur saat ini: <a href="${safe(u)}" target="_blank" rel="noopener">buka PDF</a>` : 'Belum ada brosur.'}</p>
       <form id="bsf"><label>Judul halaman (boleh dikosongkan, bawaan: Brosur)<input name="judul" value="${esc(S.brosur_judul || '')}"></label>
       <label>Berkas PDF brosur (maks. 50 MB)<input type="file" name="file" accept="application/pdf"></label>
+      <label>Tampilan buku<select name="mode">${[['auto', 'Otomatis (disarankan)'], ['cover', 'Buku dengan sampul (halaman 1 tampil sendiri)'], ['spread', 'Dua halaman berdampingan sejak awal (tanpa sampul)'], ['single', 'Satu halaman per lembar (untuk PDF yang tiap halamannya sudah lebar)']].map(o => `<option value="${o[0]}"${(S.brosur_mode || 'auto') === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
+      <label class="inl"><input type="checkbox" name="hp2"${S.brosur_hp2 ? ' checked' : ''}> Di HP juga tampilkan dua halaman berdampingan (halaman jadi kecil)</label>
+      <p class="mh"><b>Syarat PDF:</b> format PDF tanpa kata sandi, maks. 50 MB dan 80 halaman, semua halaman berukuran sama. Halaman 1 = sampul depan, halaman terakhir = sampul belakang (jumlah halaman genap paling rapi). Jika tiap halaman PDF sudah berisi dua halaman (bentuk lebar), pilih "Satu halaman per lembar". Di HP posisi tegak otomatis satu halaman; putar HP ke samping untuk dua halaman.</p>
       <p><button class="btn">Simpan brosur</button> ${u ? '<button type="button" class="btn o" id="bsd">Hapus brosur</button>' : ''}</p></form>`;
     $('#bsf').onsubmit = async e => {
       e.preventDefault(); const f = e.target.elements.file.files[0], btn = e.submitter; let url = S.brosur_pdf || '';
@@ -836,7 +840,7 @@ async function brosurAdmin() {
         if (up.error) { btn.disabled = false; return alert('Gagal unggah PDF: ' + up.error.message); }
         url = sb.storage.from('media').getPublicUrl(n).data.publicUrl;
       }
-      const rows = [{key: 'brosur_pdf', value: url}, {key: 'brosur_judul', value: e.target.elements.judul.value}];
+      const el = e.target.elements, rows = [{key: 'brosur_pdf', value: url}, {key: 'brosur_judul', value: el.judul.value}, {key: 'brosur_mode', value: el.mode.value}, {key: 'brosur_hp2', value: el.hp2.checked ? '1' : ''}];
       const {error} = await sb.from('settings').upsert(rows); btn.disabled = false;
       if (error) return alert('Gagal menyimpan: ' + error.message);
       rows.forEach(r => S[r.key] = r.value); paint(); alert('Brosur tersimpan.');
