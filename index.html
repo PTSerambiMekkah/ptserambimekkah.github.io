@@ -309,9 +309,21 @@ footer>*{position:relative}
 .bks:fullscreen{justify-content:center;border-radius:0}
 @media(prefers-reduced-motion:reduce){.bks::before,.bkl .sp{animation:none!important}}
 /* bahasa: sembunyikan antarmuka Google, dukungan RTL (Arab) */
-.lgs{display:inline-flex;border:1px solid #6f9a80;border-radius:10px;overflow:hidden;margin-left:4px;align-self:center}
-.lgs button{background:transparent;color:#e9f3ec;border:0;padding:8px 11px;font:800 .82rem 'Nunito Sans',sans-serif;cursor:pointer;transition:background .2s,color .2s}
-.lgs button:hover{background:rgba(255,255,255,.12)}.lgs button.on{background:var(--y);color:#10281a}
+.lgw{position:relative;margin-inline-start:4px;align-self:center}
+.lgt{display:flex;align-items:center;gap:7px;height:38px;padding:0 12px 0 11px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:800 13px 'Nunito Sans',sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.lgt:hover{background:rgba(255,255,255,.16)}.lgt svg{display:block}.lgt .lgv{transition:transform .25s}
+.lgw.open .lgt{background:rgba(201,151,28,.18);border-color:#c9971c}.lgw.open .lgt .lgv{transform:rotate(180deg)}
+.lgp{position:absolute;top:calc(100% + 12px);inset-inline-end:0;width:210px;padding:7px;border-radius:16px;background:linear-gradient(160deg,rgba(14,64,38,.97),rgba(6,30,18,.98));border:1px solid rgba(201,151,28,.6);box-shadow:0 20px 44px rgba(0,0,0,.45),0 0 0 4px rgba(201,151,28,.08);z-index:40;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.97);transform-origin:top right;transition:opacity .2s,transform .2s,visibility .2s}
+.lgw.open .lgp{opacity:1;visibility:visible;transform:none}
+.lgp::before{content:"";position:absolute;top:-7px;inset-inline-end:22px;width:12px;height:12px;background:#0e4026;border-left:1px solid rgba(201,151,28,.6);border-top:1px solid rgba(201,151,28,.6);transform:rotate(45deg)}
+.lgh{font:800 10px 'Nunito Sans',sans-serif;letter-spacing:.16em;color:#c9971c;padding:6px 10px}
+.lgo{display:flex;align-items:center;gap:11px;width:100%;padding:9px 10px;border:0;border-radius:11px;background:transparent;color:#e9f3ec;cursor:pointer;text-align:start;transition:background .2s}
+.lgo:hover,.lgo:focus-visible{background:rgba(255,255,255,.1)}
+.lgo b{display:flex;align-items:center;justify-content:center;width:34px;height:26px;border-radius:8px;border:1px solid rgba(201,151,28,.55);color:#e8c25a;font:800 11px 'Nunito Sans',sans-serif}
+.lgo.on b{background:#c9971c;color:#10281a;border-color:#c9971c}
+.lgo em{font:700 15px 'Nunito Sans',sans-serif;flex:1;font-style:normal}.lgo em.ar{font:700 18px 'Cairo','Amiri',serif}
+.lgo .lgk{color:#e8c25a;opacity:0}.lgo.on .lgk{opacity:1}
+@media(max-width:760px){.top .brand{flex:1 1 0;min-width:0;font-size:1.05rem;line-height:1.2}.top{flex-wrap:nowrap}.top nav{margin-inline-start:auto}}
 #gt{position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 .skiptranslate iframe,.goog-te-banner-frame,#goog-gt-tt,.goog-tooltip,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,.VIpgJd-ZVi9od-ORHb-OEVmcd{display:none!important}
 body{top:0!important}.goog-text-highlight{background:none!important;box-shadow:none!important}
@@ -334,7 +346,7 @@ html[dir=rtl] .mp p{text-align:right}
 <header><div class="top">
   <a class="brand" href="#beranda"><img src="logo.png" alt="Logo PTSM">Pesantren Terpadu Serambi Mekkah</a>
   <nav><a href="#beranda">Beranda</a><div class="dd"><button type="button" class="ddb" aria-haspopup="true" aria-expanded="false">Tentang Kami<svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ddp"><div class="ddi"><a href="#tentang/profil">Profil Pesantren</a><a href="#tentang/sejarah">Sejarah</a><a href="#muassis">Muassis (Pendiri)</a><a href="#tentang/visi">Visi &amp; Misi</a><a href="#pimpinan">Pimpinan &amp; Struktur</a></div></div></div><div class="dd"><button type="button" class="ddb" aria-haspopup="true" aria-expanded="false">Kesantrian<svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ddp"><div class="ddi"><a href="#ekskul">Ekstrakurikuler</a><a href="#prestasi">Prestasi</a><a href="#galeri">Galeri</a><a href="#video">Video</a></div></div></div><a href="#berita">Berita</a><div class="dd"><button type="button" class="ddb" aria-haspopup="true" aria-expanded="false">Layanan<svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ddp"><div class="ddi"><a href="#perpustakaan">Perpustakaan</a>
-      <a href="#brosur">Brosur</a><a href="#psb">Penerimaan Santri Baru</a><a href="#pembayaran">Pembayaran</a></div></div></div><a href="#kontak">Kontak</a><a href="#admin">Admin</a><span id="lg" class="lgs notranslate" translate="no" role="group" aria-label="Bahasa"><button type="button" data-l="id">ID</button><button type="button" data-l="en">EN</button><button type="button" data-l="ar">AR</button></span></nav>
+      <a href="#brosur">Brosur</a><a href="#psb">Penerimaan Santri Baru</a><a href="#pembayaran">Pembayaran</a></div></div></div><a href="#kontak">Kontak</a><a href="#admin">Admin</a><div id="lg" class="lgw notranslate" translate="no"><button type="button" class="lgt" id="lgb" aria-haspopup="true" aria-expanded="false" aria-label="Bahasa"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></g></svg><span id="lgc">ID</span><svg class="lgv" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="lgp" role="menu"><div class="lgh">BAHASA</div><button type="button" class="lgo" role="menuitem" data-l="id"><b>ID</b><em>Indonesia</em><svg class="lgk" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="lgo" role="menuitem" data-l="en"><b>EN</b><em>English</em><svg class="lgk" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="lgo" role="menuitem" data-l="ar"><b>AR</b><em class="ar">العربية</em><svg class="lgk" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></nav>
 </div></header>
 <div id="sheet"><div></div></div>
 <nav id="bb"><a href="#beranda"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg><span>Beranda</span></a><button type="button" id="jl" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Jelajahi</span></button><a href="#psb"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7zM12 11v6M9 14h6"/></svg><span>Daftar</span></a><a href="#kontak"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v13H8l-4 4z"/></svg><span>Kontak</span></a></nav>
@@ -527,7 +539,7 @@ async function route() {
   const adm_ = location.hash.startsWith('#admin');
   document.documentElement.lang = lang; document.documentElement.dir = (lang === 'ar' && !adm_) ? 'rtl' : 'ltr';
   A_.classList.toggle('notranslate', adm_); adm_ ? A_.setAttribute('translate', 'no') : A_.removeAttribute('translate');
-  $$('#lg button').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
+  $$('#lg .lgo').forEach(b => b.classList.toggle('on', b.dataset.l === lang)); $('#lgc').textContent = lang.toUpperCase();
   if (!adm_) { tr(document.body); anim(); tilt(); }
   prog();
 }
@@ -1137,7 +1149,11 @@ document.querySelectorAll('.ddb').forEach(b => b.onclick = e => {
 });
 document.addEventListener('click', closeDD);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDD(); });
-$('#lg').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.l === lang) return; try { localStorage.setItem('lang', b.dataset.l); } catch (_) {} setGt(b.dataset.l); location.reload(); };
+const lgw = $('#lg'), lgSet = o => { lgw.classList.toggle('open', o); $('#lgb').setAttribute('aria-expanded', o); };
+$('#lgb').onclick = e => { e.stopPropagation(); lgSet(!lgw.classList.contains('open')); };
+lgw.querySelectorAll('.lgo').forEach(b => b.onclick = () => { const l = b.dataset.l; lgSet(false); if (l === lang) return; try { localStorage.setItem('lang', l); } catch (_) {} setGt(l); location.reload(); });
+document.addEventListener('click', e => { if (!e.target.closest('#lg')) lgSet(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') lgSet(false); });
 // menu bawah HP
 document.querySelectorAll('header nav a:not(#lg)').forEach(a => { const x = a.cloneNode(true); x.className = ''; $('#sheet>div').appendChild(x); });
 const sheet = open => { $('#sheet').classList.toggle('open', open); $('#jl').setAttribute('aria-expanded', open); };
