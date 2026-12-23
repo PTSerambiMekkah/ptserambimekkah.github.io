@@ -33,7 +33,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@600;700&family=Libre+Baskerville:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@600;700&family=Libre+Baskerville:ital@1&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--g:#15683a;--gd:#0c3b22;--y:#c9971c;--bg:#f4f7f2;--t:#14231a;--m:#5b6b60}
 *{box-sizing:border-box}
@@ -129,7 +129,7 @@ form{max-width:640px}
 .vth{position:relative;aspect-ratio:16/9;border-radius:8px;background:var(--gd) center/cover;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .play{width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;padding-left:4px}
 .vth:hover .play{background:var(--g)}.vcard h3{margin:.5em 0 0;font-size:1.15rem}
-#lg{border:1px solid #6f9a80;margin-left:4px}
+
 @media(max-width:600px){.news a.item{flex-direction:column}.news .item img{width:100%;height:170px}}
 #bb,#sheet{display:none}
 @media(max-width:760px){
@@ -279,7 +279,7 @@ footer>*{position:relative}
 .mt blockquote{position:relative;margin:20px 0 6px;padding:6px 0 6px 56px;font:italic 1.2rem/1.55 Amiri,serif;color:#2a4a38}
 .mt blockquote::before{content:"\201C";position:absolute;left:0;top:-14px;font:700 5rem/1 Amiri,serif;color:var(--y);opacity:.85}
 .mp{margin-top:12px}.mp p{max-width:none;margin:0 0 .9em;text-align:justify;hyphens:auto}
-.mp.dc p:first-child::first-letter{float:left;font:700 3.3rem/.85 Amiri,serif;color:var(--g);padding:6px 10px 0 0}
+.mp.hdc p:first-child::first-letter{float:left;font:700 3.3rem/.85 Amiri,serif;color:var(--g);padding:6px 10px 0 0}
 .orn{display:flex;align-items:center;gap:14px;margin:30px auto;max-width:420px;color:var(--y)}.orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--y),transparent)}.orn b{font-size:1.1rem;animation:spin 14s linear infinite}
 /* perpustakaan */
 .lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
@@ -308,6 +308,25 @@ footer>*{position:relative}
 @media(max-width:480px){.bkc{gap:8px;padding:8px 10px}.bkc button{width:36px;height:36px}.bkc .btn{padding:8px 12px;font-size:.8rem}}
 .bks:fullscreen{justify-content:center;border-radius:0}
 @media(prefers-reduced-motion:reduce){.bks::before,.bkl .sp{animation:none!important}}
+/* bahasa: sembunyikan antarmuka Google, dukungan RTL (Arab) */
+.lgs{display:inline-flex;border:1px solid #6f9a80;border-radius:10px;overflow:hidden;margin-left:4px;align-self:center}
+.lgs button{background:transparent;color:#e9f3ec;border:0;padding:8px 11px;font:800 .82rem 'Nunito Sans',sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.lgs button:hover{background:rgba(255,255,255,.12)}.lgs button.on{background:var(--y);color:#10281a}
+#gt{position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+.skiptranslate iframe,.goog-te-banner-frame,#goog-gt-tt,.goog-tooltip,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,.VIpgJd-ZVi9od-ORHb-OEVmcd{display:none!important}
+body{top:0!important}.goog-text-highlight{background:none!important;box-shadow:none!important}
+.sz,#bk,.szi{direction:ltr}
+html[dir=rtl] body{font-family:'Cairo','Nunito Sans',sans-serif}
+html[dir=rtl] .top .brand{margin-right:0;margin-left:auto}
+html[dir=rtl] .ddp{left:auto;right:0}
+html[dir=rtl] .wa{right:auto;left:20px}
+html[dir=rtl] .note{border-left:0;border-right:4px solid var(--y)}
+html[dir=rtl] .mt blockquote{padding:6px 56px 6px 0}
+html[dir=rtl] .mt blockquote::before{left:auto;right:0}
+html[dir=rtl] .mp.hdc p:first-child::first-letter{float:none;font:inherit;color:inherit;padding:0}
+html[dir=rtl] .lt svg,html[dir=rtl] .btn svg{margin-left:0;margin-right:6px;transform:scaleX(-1)}
+html[dir=rtl] .pbn small span:nth-child(2){display:inline-block;transform:scaleX(-1)}
+html[dir=rtl] .mp p{text-align:right}
 </style>
 </head>
 <body>
@@ -315,7 +334,7 @@ footer>*{position:relative}
 <header><div class="top">
   <a class="brand" href="#beranda"><img src="logo.png" alt="Logo PTSM">Pesantren Terpadu Serambi Mekkah</a>
   <nav><a href="#beranda">Beranda</a><div class="dd"><button type="button" class="ddb" aria-haspopup="true" aria-expanded="false">Tentang Kami<svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ddp"><div class="ddi"><a href="#tentang/profil">Profil Pesantren</a><a href="#tentang/sejarah">Sejarah</a><a href="#muassis">Muassis (Pendiri)</a><a href="#tentang/visi">Visi &amp; Misi</a><a href="#pimpinan">Pimpinan &amp; Struktur</a></div></div></div><div class="dd"><button type="button" class="ddb" aria-haspopup="true" aria-expanded="false">Kesantrian<svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ddp"><div class="ddi"><a href="#ekskul">Ekstrakurikuler</a><a href="#prestasi">Prestasi</a><a href="#galeri">Galeri</a><a href="#video">Video</a></div></div></div><a href="#berita">Berita</a><div class="dd"><button type="button" class="ddb" aria-haspopup="true" aria-expanded="false">Layanan<svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ddp"><div class="ddi"><a href="#perpustakaan">Perpustakaan</a>
-      <a href="#brosur">Brosur</a><a href="#psb">Penerimaan Santri Baru</a><a href="#pembayaran">Pembayaran</a></div></div></div><a href="#kontak">Kontak</a><a href="#admin">Admin</a><a href="#" id="lg" title="Language">EN</a></nav>
+      <a href="#brosur">Brosur</a><a href="#psb">Penerimaan Santri Baru</a><a href="#pembayaran">Pembayaran</a></div></div></div><a href="#kontak">Kontak</a><a href="#admin">Admin</a><span id="lg" class="lgs notranslate" translate="no" role="group" aria-label="Bahasa"><button type="button" data-l="id">ID</button><button type="button" data-l="en">EN</button><button type="button" data-l="ar">AR</button></span></nav>
 </div></header>
 <div id="sheet"><div></div></div>
 <nav id="bb"><a href="#beranda"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg><span>Beranda</span></a><button type="button" id="jl" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Jelajahi</span></button><a href="#psb"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7zM12 11v6M9 14h6"/></svg><span>Daftar</span></a><a href="#kontak"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v13H8l-4 4z"/></svg><span>Kontak</span></a></nav>
@@ -323,6 +342,7 @@ footer>*{position:relative}
 <footer id="foot"></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<div id="gt" class="notranslate" aria-hidden="true"></div>
 <script>
 // ====== ISI DUA BARIS INI (Supabase > Project Settings > API) ======
 const CFG = { url: 'https://stkfyoewfthvgwdmwqtr.supabase.co', key: 'sb_publishable_shee8a4mO93Aih2j87cJ-Q_39nMyf_h' };   // url = Project URL, key = anon public key
@@ -353,12 +373,12 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nl = t => esc(t).replace(/\n/g, '<br>');
-const tgl = d => new Date(d).toLocaleDateString(lang === 'en' ? 'en-US' : 'id-ID', {day:'numeric', month:'long', year:'numeric'});
+const tgl = d => new Date(d).toLocaleDateString(lang === 'en' ? 'en-US' : lang === 'ar' ? 'ar-u-ca-gregory' : 'id-ID', {day:'numeric', month:'long', year:'numeric'});
 
 const ok = !!(CFG.url && CFG.key);
 const sb = ok ? supabase.createClient(CFG.url, CFG.key) : null;
 let S = {...DEF}, user = null;
-let lang = 'id'; try { lang = localStorage.getItem('lang') === 'en' ? 'en' : 'id'; } catch (_) {}
+let lang = 'id'; try { const l_ = localStorage.getItem('lang'); lang = (l_ === 'en' || l_ === 'ar') ? l_ : 'id'; } catch (_) {}
 const c = k => (lang === 'en' && S[k + '_en']) || S[k];
 const pk = (x, k) => (lang === 'en' && x[k + '_en']) || x[k];
 
@@ -395,7 +415,7 @@ const vid = u => {
 };
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fmt = (n, sfx) => n.toLocaleString(lang === 'en' ? 'en-US' : 'id-ID') + sfx;
+const fmt = (n, sfx) => n.toLocaleString(lang === 'id' ? 'id-ID' : 'en-US') + sfx;
 function tilt() {
   if (calm || matchMedia('(hover: none)').matches) return;
   document.querySelectorAll('#app .gal img, #app .vth, #app .item img').forEach(el => {
@@ -458,7 +478,19 @@ const EN = {
   'Terima kasih, pendaftaran sudah kami terima. Panitia akan menghubungi wali melalui nomor yang diisi.':'Thank you, we have received your application. The committee will contact the guardian via the number provided.',
   'Telepon / WhatsApp:':'Phone / WhatsApp:','Tautan':'Links','Ikuti Kami':'Follow Us','Daftar PSB':'Apply','Penerimaan Santri Baru':'Student Admissions','Video Sekolah':'School Videos','Hak cipta dilindungi.':'All rights reserved.','Profil Pesantren':'School Profile','Visi & Misi':'Vision & Mission','Brosur':'Brochure','Brosur belum tersedia.':'Brochure not available yet.','Muassis (Pendiri)':'Founders','Belum ada data muassis.':'No founder data yet.','Semua':'All','Pimpinan Pesantren':'School Leadership','Bendahara & Keuangan':'Treasury & Finance','Sekretariat & Humas':'Secretariat & PR','Daftar Pimpinan':'Leadership List','Pimpinan & Struktur':'Leadership & Structure','Kesantrian':'Student Life','Layanan':'Services'
 };
+const AR = {
+  'Beranda':'الرئيسية','Jelajahi':'استكشاف','Daftar':'سجّل','Admin':'الإدارة','Tentang Kami':'من نحن','Berita':'الأخبار','Galeri':'المعرض','Video':'الفيديو','Ekskul':'الأنشطة','Prestasi':'الإنجازات','Perpustakaan':'المكتبة','PSB':'القبول','Pembayaran':'الدفع','Kontak':'اتصل بنا',
+  'Daftar santri baru':'سجّل الآن','Kenali kami':'تعرّف علينا','Profil singkat':'نبذة مختصرة','Berita terbaru':'آخر الأخبار','Semua berita':'جميع الأخبار','Belum ada berita.':'لا توجد أخبار بعد.',
+  'Sejarah':'التاريخ','Visi':'الرؤية','Misi':'الرسالة','Kembali ke berita':'العودة إلى الأخبار','Berita tidak ditemukan':'الخبر غير موجود',
+  'Ekstrakurikuler':'الأنشطة اللاصفية','Belum ada data.':'لا توجد بيانات بعد.','Buka':'فتح','Tonton video':'شاهد الفيديو',
+  'Pendaftaran Santri Baru':'تسجيل الطلاب الجدد','Nama lengkap calon santri':'الاسم الكامل للطالب','Jenis kelamin':'الجنس','Laki-laki':'ذكر','Perempuan':'أنثى',
+  'Tempat lahir':'مكان الميلاد','Tanggal lahir':'تاريخ الميلاد','Asal sekolah':'المدرسة السابقة','Jenjang yang dituju':'المرحلة المطلوبة',
+  'Nama orang tua / wali':'اسم ولي الأمر','No. HP / WhatsApp wali':'هاتف / واتساب ولي الأمر','Alamat lengkap':'العنوان الكامل','Kirim pendaftaran':'إرسال التسجيل',
+  'Terima kasih, pendaftaran sudah kami terima. Panitia akan menghubungi wali melalui nomor yang diisi.':'شكرًا لكم، تم استلام طلب التسجيل. ستتواصل معكم اللجنة عبر الرقم الذي أدخلتموه.',
+  'Telepon / WhatsApp:':'الهاتف / واتساب:','Tautan':'روابط','Ikuti Kami':'تابعونا','Daftar PSB':'سجّل الآن','Penerimaan Santri Baru':'قبول الطلاب الجدد','Video Sekolah':'فيديو المعهد','Hak cipta dilindungi.':'جميع الحقوق محفوظة.','Profil Pesantren':'نبذة عن المعهد','Visi & Misi':'الرؤية والرسالة','Brosur':'الكتيّب التعريفي','Brosur belum tersedia.':'الكتيّب التعريفي غير متوفر بعد.','Muassis (Pendiri)':'المؤسسون','Belum ada data muassis.':'لا توجد بيانات عن المؤسسين بعد.','Semua':'الكل','Pimpinan Pesantren':'قيادة المعهد','Bendahara & Keuangan':'الخزينة والمالية','Sekretariat & Humas':'السكرتارية والعلاقات العامة','Daftar Pimpinan':'قائمة القيادات','Pimpinan & Struktur':'القيادة والهيكل','Kesantrian':'شؤون الطلاب','Layanan':'الخدمات'
+};
 function tr(root) {
+  const D = lang === 'en' ? EN : lang === 'ar' ? AR : null;
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   let n;
   while ((n = w.nextNode())) {
@@ -466,8 +498,20 @@ function tr(root) {
     if (n._o === undefined) n._o = n.nodeValue;
     const t = n._o.trim();
     const k = EN[t] ? t : Object.keys(EN).find(x => x.endsWith(':') && t.startsWith(x));
-    n.nodeValue = lang === 'en' && k ? n._o.replace(k, EN[k]) : n._o;
+    n.nodeValue = D && k ? n._o.replace(k, D[k] || EN[k]) : n._o;
   }
+}
+// ---- 3 bahasa: Indonesia, Inggris, Arab. Antarmuka lewat kamus sendiri; isi lainnya lewat Google Translate ----
+function setGt(l) {
+  const x = 'expires=Thu, 01 Jan 1970 00:00:00 GMT', h = location.hostname;
+  ['', `;domain=${h}`, `;domain=.${h}`].forEach(d => { document.cookie = `googtrans=;${x};path=/${d}`; });
+  if (l !== 'id') ['', `;domain=${h}`].forEach(d => { document.cookie = `googtrans=/id/${l};path=/${d}`; });
+}
+function gtLoad() {
+  if (lang === 'id') return;
+  if (!document.cookie.includes('googtrans=/id/' + lang)) setGt(lang);
+  window.gtInit = () => { try { new google.translate.TranslateElement({pageLanguage: 'id', includedLanguages: 'en,ar', autoDisplay: false}, 'gt'); } catch (_) {} };
+  loadScript('https://translate.google.com/translate_a/element.js?cb=gtInit').catch(() => {});
 }
 function banner() {
   const w = $('#app .wrap'), h = w && w.querySelector('h2');
@@ -480,9 +524,11 @@ async function route() {
   await route0();
   banner();
   const A_ = $('#app'); A_.classList.remove('pgin'); void A_.offsetWidth; A_.classList.add('pgin');
-  document.documentElement.lang = lang;
-  $('#lg').textContent = lang === 'en' ? 'ID' : 'EN';
-  if (!location.hash.startsWith('#admin')) { tr(document.body); anim(); tilt(); }
+  const adm_ = location.hash.startsWith('#admin');
+  document.documentElement.lang = lang; document.documentElement.dir = (lang === 'ar' && !adm_) ? 'rtl' : 'ltr';
+  A_.classList.toggle('notranslate', adm_); adm_ ? A_.setAttribute('translate', 'no') : A_.removeAttribute('translate');
+  $$('#lg button').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
+  if (!adm_) { tr(document.body); anim(); tilt(); }
   prog();
 }
 
@@ -557,7 +603,7 @@ function strukturHTML(db) {
   }).join('');
   const hz = SZ.map((z, i) => (z[2] || [z[1]]).map(q => `<button type="button" class="hz" data-i="${i}" aria-label="${esc(z[0])}" style="left:${q[0] / 15.68}%;top:${q[1] / 7.84}%;width:${(q[2] - q[0]) / 15.68}%;height:${(q[3] - q[1]) / 7.84}%"></button>`).join('')).join('');
   return `<div class="szc"><button type="button" class="on" data-i="-1">Semua</button>${SZ.map((z, i) => `<button type="button" data-i="${i}">${esc(z[0])}</button>`).join('')}</div>
-<div class="sz" id="sz"><div class="szi" id="szi">${LINES}<div class="szt"><span>STRUKTUR PIMPINAN</span><span>PESANTREN TERPADU SERAMBI MEKKAH</span></div>${pills}${hz}</div></div>
+<div class="sz" id="sz"><div class="szi notranslate" id="szi" translate="no">${LINES}<div class="szt"><span>STRUKTUR PIMPINAN</span><span>PESANTREN TERPADU SERAMBI MEKKAH</span></div>${pills}${hz}</div></div>
 <p class="szn">Pilih bagian di atas atau klik langsung pada bagan untuk memperbesar. Klik lagi untuk kembali.</p>`;
 }
 function szFit() {
@@ -859,7 +905,7 @@ async function route0() {
     A.innerHTML = `<section class="wrap"><h2>Pembayaran</h2><p>${nl(c('donasi'))}</p></section>`;
   } else if (r === 'psb') {
     A.innerHTML = `<section class="wrap"><h2>Pendaftaran Santri Baru</h2><p>${nl(c('psb_info'))}</p>${ok ? `<form id="rf">
-      <input name="situs_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px">
+      <input name="situs_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
       <label>Nama lengkap calon santri<input name="nama" required></label>
       <label>Jenis kelamin<select name="jenis_kelamin"><option value="Laki-laki">Laki-laki</option><option value="Perempuan">Perempuan</option></select></label>
       <label>Tempat lahir<input name="tempat_lahir" required></label>
@@ -891,7 +937,7 @@ async function route0() {
     const {data: mr} = ok ? await sb.from('muassis').select('*').order('urutan').order('created_at') : {};
     const para = t => String(t || '').split(/\n{1,}/).map(x => x.trim()).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join('');
     const mh = (mr || []).map((m, i) => `<article class="mu${i % 2 ? ' rev' : ''}"><figure class="mf"><div class="mfr">${m.foto_url ? `<img src="${safe(m.foto_url)}" alt="${esc(m.nama)}" loading="lazy">` : `<span>${esc((m.nama || '?').trim().charAt(0).toUpperCase())}</span>`}</div></figure>
-      <div class="mt">${m.gelar ? `<small>${esc(m.gelar)}</small>` : ''}<h3>${esc(m.nama)}</h3>${m.tahun ? `<span class="my">${esc(m.tahun)}</span>` : ''}${m.kutipan ? `<blockquote>${esc(m.kutipan)}</blockquote>` : ''}<div class="mp${(m.profil || '').length > 200 ? ' dc' : ''}">${para(m.profil)}</div></div></article>`).join('<div class="orn" aria-hidden="true"><i></i><b>&#10022;</b><i></i></div>');
+      <div class="mt">${m.gelar ? `<small>${esc(m.gelar)}</small>` : ''}<h3>${esc(m.nama)}</h3>${m.tahun ? `<span class="my">${esc(m.tahun)}</span>` : ''}${m.kutipan ? `<blockquote>${esc(m.kutipan)}</blockquote>` : ''}<div class="mp${(m.profil || '').length > 200 ? ' hdc' : ''}">${para(m.profil)}</div></div></article>`).join('<div class="orn" aria-hidden="true"><i></i><b>&#10022;</b><i></i></div>');
     A.innerHTML = `<section class="wrap ms"><h2>Muassis (Pendiri)</h2>${mh || '<p>Belum ada data muassis.</p>'}</section>`;
   } else if (r === 'pimpinan') {
     const {data: sr} = ok ? await sb.from('struktur').select('*') : {};
@@ -1087,7 +1133,7 @@ document.querySelectorAll('.ddb').forEach(b => b.onclick = e => {
 });
 document.addEventListener('click', closeDD);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDD(); });
-$('#lg').onclick = e => { e.preventDefault(); lang = lang === 'en' ? 'id' : 'en'; try { localStorage.setItem('lang', lang); } catch (_) {} route(); };
+$('#lg').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.l === lang) return; try { localStorage.setItem('lang', b.dataset.l); } catch (_) {} setGt(b.dataset.l); location.reload(); };
 // menu bawah HP
 document.querySelectorAll('header nav a:not(#lg)').forEach(a => { const x = a.cloneNode(true); x.className = ''; $('#sheet>div').appendChild(x); });
 const sheet = open => { $('#sheet').classList.toggle('open', open); $('#jl').setAttribute('aria-expanded', open); };
@@ -1102,6 +1148,7 @@ document.addEventListener('pointermove', e => {
 }, {passive: true});
 window.addEventListener('hashchange', route);
 load().then(route);
+gtLoad();
 </script>
 </body>
 </html>
