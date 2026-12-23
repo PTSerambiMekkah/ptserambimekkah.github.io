@@ -282,16 +282,28 @@ footer>*{position:relative}
 .mp.hdc p:first-child::first-letter{float:left;font:700 3.3rem/.85 Amiri,serif;color:var(--g);padding:6px 10px 0 0}
 .orn{display:flex;align-items:center;gap:14px;margin:30px auto;max-width:420px;color:var(--y)}.orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--y),transparent)}.orn b{font-size:1.1rem;animation:spin 14s linear infinite}
 /* perpustakaan */
-.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
-.lc{--mx:50%;--my:50%;display:flex;gap:16px;background:rgba(255,255,255,.8);border:1px solid rgba(21,104,58,.14);border-radius:16px;padding:14px;box-shadow:0 8px 22px rgba(12,59,34,.08);transition:box-shadow .3s,translate .3s,background .3s}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
+.lc{--mx:50%;--my:50%;display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.8);border:1px solid rgba(21,104,58,.14);border-radius:16px;padding:14px;box-shadow:0 8px 22px rgba(12,59,34,.08);transition:box-shadow .3s,translate .3s,background .3s}
 .lc:hover{background:radial-gradient(260px circle at var(--mx) var(--my),rgba(201,151,28,.18),transparent 70%),#fff;box-shadow:0 16px 34px rgba(12,59,34,.16);translate:0 -4px}
-.lcv{flex:none;width:96px;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#e1ece4;display:block}.lcv img{width:100%;height:100%;object-fit:cover;margin:0;border-radius:0}
-.lbd{min-width:0}.lbd h3{margin:0 0 .3em;font-size:1.2rem;line-height:1.25}
+.lcl{flex:none;display:block;text-decoration:none}
+.lcv{position:relative;flex:none;display:flex;align-items:center;justify-content:center;width:124px;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#0f5a33,#0c3b22);box-shadow:0 8px 18px rgba(12,59,34,.22)}
+.lcv .bi{width:42%;color:#e8c25a}
+.lcv img,.lcv canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;margin:0;border-radius:0;display:block}
+.lbd{min-width:0;flex:1}.lbd h3{margin:0 0 .3em;font-size:1.2rem;line-height:1.25}
 .lt{color:var(--gd);text-decoration:none;background:linear-gradient(var(--y),var(--y)) 0 100%/0 2px no-repeat;transition:background-size .3s,color .2s}.lt svg{margin-left:6px;vertical-align:-2px;color:var(--y);transition:translate .25s}
 .lt:hover{color:var(--g);background-size:100% 2px}.lt:hover svg{translate:4px 0}
-.lbd p{margin:0;color:var(--m);font-size:.95rem;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.lbd p{margin:0;color:var(--m);font-size:.95rem;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.lc.ex .lbd p{-webkit-line-clamp:unset;display:block}
+.lm{margin-top:8px;border:0;background:none;color:var(--g);font:800 .88rem 'Nunito Sans',sans-serif;cursor:pointer;padding:2px 0}.lm:hover{color:var(--y)}
+.pres{display:grid;gap:18px}
+.pr{display:flex;gap:22px;align-items:flex-start;background:rgba(255,255,255,.82);border:1px solid rgba(21,104,58,.14);border-radius:16px;padding:16px;box-shadow:0 8px 22px rgba(12,59,34,.08);transition:box-shadow .3s,translate .3s}
+.pr:hover{box-shadow:0 16px 34px rgba(12,59,34,.16);translate:0 -3px}
+.prm{flex:none;width:min(300px,40%);border-radius:12px;overflow:hidden;display:block;box-shadow:0 8px 20px rgba(12,59,34,.2)}
+.prm img{display:block;width:100%;height:auto;margin:0;transition:transform .8s}.pr:hover .prm img{transform:scale(1.04)}
+.prt{flex:1;min-width:0}.prt h3{margin:0 0 .35em;font-size:1.3rem;line-height:1.25;color:var(--gd)}.prt p{margin:0;color:var(--m)}
+html[dir=rtl] .lt svg{transform:scaleX(-1)}
 .sth.rect{border-radius:10px;width:78px;height:98px}
-@media(max-width:760px){.mu,.mu.rev{grid-template-columns:1fr;gap:26px}.mu.rev .mf{order:0}.mf{max-width:280px}.lib{grid-template-columns:1fr}}
+@media(max-width:760px){.mu,.mu.rev{grid-template-columns:1fr;gap:26px}.mu.rev .mf{order:0}.mf{max-width:280px}.lib{grid-template-columns:1fr}.lcv{width:104px}.pr{gap:14px;padding:12px}.prm{width:42%}.prt h3{font-size:1.1rem}}
 @media(prefers-reduced-motion:reduce){.mf::before,.mfr::after,.orn b{animation:none!important}}
 /* flipbook */
 .bks{position:relative;border-radius:22px;padding:28px 14px 18px;min-height:340px;background:radial-gradient(70% 60% at 50% 0%,#14703f,transparent 70%),linear-gradient(160deg,#0c3b22,#071f13);box-shadow:0 24px 54px rgba(12,59,34,.35);overflow:hidden;display:flex;flex-direction:column;align-items:center}
@@ -488,10 +500,10 @@ const EN = {
   'Tempat lahir':'Place of birth','Tanggal lahir':'Date of birth','Asal sekolah':'Previous school','Jenjang yang dituju':'Level applying for',
   'Nama orang tua / wali':"Parent / guardian's name",'No. HP / WhatsApp wali':"Guardian's phone / WhatsApp",'Alamat lengkap':'Full address','Kirim pendaftaran':'Submit application',
   'Terima kasih, pendaftaran sudah kami terima. Panitia akan menghubungi wali melalui nomor yang diisi.':'Thank you, we have received your application. The committee will contact the guardian via the number provided.',
-  'Telepon / WhatsApp:':'Phone / WhatsApp:','Tautan':'Links','Ikuti Kami':'Follow Us','Daftar PSB':'Apply','Penerimaan Santri Baru':'Student Admissions','Video Sekolah':'School Videos','Hak cipta dilindungi.':'All rights reserved.','Profil Pesantren':'School Profile','Visi & Misi':'Vision & Mission','Brosur':'Brochure','Brosur belum tersedia.':'Brochure not available yet.','Muassis (Pendiri)':'Founders','Belum ada data muassis.':'No founder data yet.','Semua':'All','Pimpinan Pesantren':'School Leadership','Bendahara & Keuangan':'Treasury & Finance','Sekretariat & Humas':'Secretariat & PR','Daftar Pimpinan':'Leadership List','Pimpinan & Struktur':'Leadership & Structure','Kesantrian':'Student Life','Layanan':'Services'
+  'Telepon / WhatsApp:':'Phone / WhatsApp:','Tautan':'Links','Ikuti Kami':'Follow Us','Daftar PSB':'Apply','Penerimaan Santri Baru':'Student Admissions','Video Sekolah':'School Videos','Hak cipta dilindungi.':'All rights reserved.','Profil Pesantren':'School Profile','Visi & Misi':'Vision & Mission','Selengkapnya':'Read more','Ringkas':'Show less','Brosur':'Brochure','Brosur belum tersedia.':'Brochure not available yet.','Muassis (Pendiri)':'Founders','Belum ada data muassis.':'No founder data yet.','Semua':'All','Pimpinan Pesantren':'School Leadership','Bendahara & Keuangan':'Treasury & Finance','Sekretariat & Humas':'Secretariat & PR','Daftar Pimpinan':'Leadership List','Pimpinan & Struktur':'Leadership & Structure','Kesantrian':'Student Life','Layanan':'Services'
 };
 const AR = {
-  'Beranda':'الرئيسية','Jelajahi':'استكشاف','Daftar':'سجّل','Admin':'الإدارة','Tentang Kami':'من نحن','Berita':'الأخبار','Galeri':'المعرض','Video':'الفيديو','Ekskul':'الأنشطة','Prestasi':'الإنجازات','Perpustakaan':'المكتبة','PSB':'القبول','Pembayaran':'الدفع','Kontak':'اتصل بنا',
+  'Beranda':'الرئيسية','Jelajahi':'استكشاف','Daftar':'سجّل','Admin':'الإدارة','Tentang Kami':'من نحن','Selengkapnya':'عرض المزيد','Ringkas':'عرض أقل','Berita':'الأخبار','Galeri':'المعرض','Video':'الفيديو','Ekskul':'الأنشطة','Prestasi':'الإنجازات','Perpustakaan':'المكتبة','PSB':'القبول','Pembayaran':'الدفع','Kontak':'اتصل بنا',
   'Daftar santri baru':'سجّل الآن','Kenali kami':'تعرّف علينا','Profil singkat':'نبذة مختصرة','Berita terbaru':'آخر الأخبار','Semua berita':'جميع الأخبار','Belum ada berita.':'لا توجد أخبار بعد.',
   'Sejarah':'التاريخ','Visi':'الرؤية','Misi':'الرسالة','Kembali ke berita':'العودة إلى الأخبار','Berita tidak ditemukan':'الخبر غير موجود',
   'Ekstrakurikuler':'الأنشطة اللاصفية','Belum ada data.':'لا توجد بيانات بعد.','Buka':'فتح','Tonton video':'شاهد الفيديو',
@@ -832,6 +844,22 @@ async function brosurInit(url) {
     addEventListener('keydown', key);
   } catch (e) { console.error(e); fail('Brosur tidak bisa dimuat.'); }
 }
+function libInit() {
+  const T_ = k => (lang === 'en' ? EN : lang === 'ar' ? AR : {})[k] || k;
+  $$('#app .lm').forEach(b => b.onclick = () => { const c = b.closest('.lc'); c.classList.toggle('ex'); b.textContent = T_(c.classList.contains('ex') ? 'Ringkas' : 'Selengkapnya'); });
+  const pv = $$('#app .lcv[data-pdf]'); if (!pv.length) return;
+  Promise.all([loadScript(PDFJS_SRC)]).then(async () => {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+    for (const el of pv) {
+      try {
+        const pdf = await pdfjsLib.getDocument({url: el.dataset.pdf}).promise, pg = await pdf.getPage(1), v0 = pg.getViewport({scale: 1}), vp = pg.getViewport({scale: 360 / v0.width});
+        const cv = document.createElement('canvas'); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+        const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height);
+        await pg.render({canvasContext: cx, viewport: vp}).promise; el.appendChild(cv);
+      } catch (_) {}
+    }
+  }).catch(() => {});
+}
 async function brosurAdmin() {
   const box = $('#bsa'); if (!box) return;
   const paint = () => {
@@ -963,9 +991,16 @@ async function route0() {
     const xs = (await items(r)).map(x => ({...x, title: pk(x,'title'), body: pk(x,'body')})); let h;
     if (r === 'galeri') h = `<div class="gal">${xs.map(x => `<figure><img src="${safe(x.image_url)}" alt="${esc(x.title)}" loading="lazy"><figcaption>${esc(x.title)}</figcaption></figure>`).join('')}</div>`;
     else if (r === 'video') h = `<div class="vgrid">${xs.map(x => { const e = vid(x.url), th = x.image_url || e.th; return `<div class="vcard"><div class="vth" data-emb="${esc(e.emb)}" data-u="${safe(x.url)}"${th ? ` style="background-image:url('${safe(th)}')"` : ''}><span class="play">&#9654;</span></div><h3>${esc(x.title)}</h3></div>`; }).join('')}</div>`;
-    else if (r === 'perpustakaan') h = `<div class="lib">${xs.map(x => { const L = x.url ? safe(x.url) : '', im = x.image_url ? `<img src="${safe(x.image_url)}" alt="" loading="lazy">` : ''; return `<article class="lc">${im ? (L ? `<a class="lcv" href="${L}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${im}</a>` : `<div class="lcv">${im}</div>`) : ''}<div class="lbd"><h3>${L ? `<a class="lt" href="${L}" target="_blank" rel="noopener">${esc(x.title)}${ICON.arrow}</a>` : esc(x.title)}</h3>${x.body ? `<p>${esc(x.body)}</p>` : ''}</div></article>`; }).join('')}</div>`;
+    else if (r === 'perpustakaan') h = `<div class="lib">${xs.map(x => {
+      const L = x.url ? safe(x.url) : '', dr = vid(x.url).th, pdf = /\.pdf([?#]|$)/i.test(x.url || '');
+      const src = x.image_url ? safe(x.image_url) : dr ? esc(dr) : '', body = String(x.body || '');
+      const cv = `<span class="lcv"${!src && pdf ? ` data-pdf="${L}"` : ''}><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7h6M9 10h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${src ? `<img src="${src}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span>`;
+      return `<article class="lc">${L ? `<a class="lcl" href="${L}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${cv}</a>` : cv}<div class="lbd"><h3>${L ? `<a class="lt" href="${L}" target="_blank" rel="noopener">${esc(x.title)}${ICON.arrow}</a>` : esc(x.title)}</h3>${body ? `<p>${esc(body)}</p>${body.length > 200 ? '<button type="button" class="lm">Selengkapnya</button>' : ''}` : ''}</div></article>`;
+    }).join('')}</div>`;
+    else if (r === 'prestasi') h = `<div class="pres">${xs.map(x => `<article class="pr${x.image_url ? '' : ' np'}">${x.image_url ? `<a class="prm" href="${safe(x.image_url)}" target="_blank" rel="noopener"><img src="${safe(x.image_url)}" alt="${esc(x.title)}" loading="lazy"></a>` : ''}<div class="prt"><h3>${x.url ? `<a class="lt" href="${safe(x.url)}" target="_blank" rel="noopener">${esc(x.title)}${ICON.arrow}</a>` : esc(x.title)}</h3>${x.body ? `<p>${nl(x.body)}</p>` : ''}</div></article>`).join('')}</div>`;
     else h = `<div class="list">${xs.map(x => `<div><h3>${esc(x.title)}</h3><p>${nl(x.body)}</p>${x.url ? `<a href="${safe(x.url)}" target="_blank" rel="noopener">Buka</a>` : ''}${x.image_url ? `<img src="${safe(x.image_url)}" alt="">` : ''}</div>`).join('')}</div>`;
     A.innerHTML = `<section class="wrap"><h2>${T[r]}</h2>${h || '<p>Belum ada data.</p>'}</section>`;
+    if (r === 'perpustakaan') libInit();
     A.querySelectorAll('.vth').forEach(d => d.onclick = () => {
       if (d.dataset.emb) d.outerHTML = `<iframe class="vid" src="${d.dataset.emb}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
       else window.open(d.dataset.u, '_blank', 'noopener');
