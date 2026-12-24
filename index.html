@@ -122,7 +122,7 @@ form{max-width:640px}
 .row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #cfdad2}
 .note{background:#fff7dd;border-left:4px solid var(--y);padding:10px 14px;margin:0 0 20px}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.gal figure{margin:0}.gal img{width:100%;height:170px;object-fit:cover;border-radius:6px}.gal figcaption{font-size:.9rem;color:var(--m)}
+.gal figure{margin:0}.gal img{width:100%;height:170px;object-fit:cover;border-radius:6px}.gph{display:flex;align-items:center;justify-content:center;height:170px;border-radius:6px 6px 0 0;background:linear-gradient(160deg,#0f5a33,#0c3b22);color:#e8c25a}.gph svg{width:44px}.gal figcaption{font-size:.9rem;color:var(--m)}
 .vid{aspect-ratio:16/9;width:100%;border:0;border-radius:8px}
 .list>div{padding:16px 0;border-top:1px solid #cfdad2}.list p{margin:.2em 0 0;color:var(--m)}.list img{max-height:180px;border-radius:6px;margin-top:8px}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
@@ -991,6 +991,7 @@ async function route0() {
     const xs = (await items(r)).map(x => ({...x, title: pk(x,'title'), body: pk(x,'body')})); let h;
     if (r === 'galeri') h = `<div class="gal">${xs.map(x => `<figure><img src="${safe(x.image_url)}" alt="${esc(x.title)}" loading="lazy"><figcaption>${esc(x.title)}</figcaption></figure>`).join('')}</div>`;
     else if (r === 'video') h = `<div class="vgrid">${xs.map(x => { const e = vid(x.url), th = x.image_url || e.th; return `<div class="vcard"><div class="vth" data-emb="${esc(e.emb)}" data-u="${safe(x.url)}"${th ? ` style="background-image:url('${safe(th)}')"` : ''}><span class="play">&#9654;</span></div><h3>${esc(x.title)}</h3></div>`; }).join('')}</div>`;
+    else if (r === 'ekskul') h = `<div class="gal">${xs.map(x => `<figure>${x.image_url ? `<img src="${safe(x.image_url)}" alt="${esc(x.title)}" loading="lazy">` : `<span class="gph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>`}<figcaption>${esc(x.title)}</figcaption></figure>`).join('')}</div>`;
     else if (r === 'perpustakaan') h = `<div class="lib">${xs.map(x => {
       const L = x.url ? safe(x.url) : '', dr = vid(x.url).th, pdf = /\.pdf([?#]|$)/i.test(x.url || '');
       const src = x.image_url ? safe(x.image_url) : dr ? esc(dr) : '', body = String(x.body || '');
@@ -1046,9 +1047,9 @@ async function adminPage() {
   <div class="tp" data-tp="media"><div class="two"><div><h3>Tambah galeri, video, ekskul, prestasi</h3>
     <form id="xf"><label>Jenis<select name="type">${Object.keys(T).map(k => `<option value="${k}">${T[k]}</option>`).join('')}</select></label>
       <label>Judul atau keterangan<input name="title" required></label>
-      <label>Foto (wajib untuk galeri; untuk video jadi thumbnail; lainnya boleh kosong)<input type="file" name="file" accept="image/*"></label>
-      <label>Link (YouTube untuk video, e-book untuk perpustakaan)<input name="url"></label>
-      <label>Deskripsi (untuk ekskul, prestasi, perpustakaan)<textarea name="body" rows="3"></textarea></label>
+      <label><span id="xft">Foto</span><input type="file" name="file" accept="image/*"></label>
+      <label data-f="url"><span id="xfu">Link</span><input name="url"></label>
+      <label data-f="body">Deskripsi<textarea name="body" rows="3"></textarea></label>
       <p><button class="btn">Tambah</button></p></form></div>
     <div><h3>Data yang sudah ada</h3><div class="scr" id="xl"></div></div></div></div>
   <div class="tp" data-tp="struktur"><p class="mh">Klik salah satu posisi untuk mengubah nama, jabatan, dan foto.</p><div class="scr tall" id="stl"></div></div>
@@ -1087,10 +1088,23 @@ async function adminPage() {
       xlist();
     });
   };
+  const XT = {
+    galeri: {foto: 'Foto kegiatan (wajib)', url: 0, body: 0},
+    video: {foto: 'Foto sampul (boleh kosong, otomatis dari YouTube)', url: 'Link YouTube (wajib)', body: 0},
+    ekskul: {foto: 'Foto kegiatan (wajib)', url: 0, body: 0},
+    prestasi: {foto: 'Foto prestasi (boleh kosong)', url: 'Link (boleh kosong)', body: 1},
+    perpustakaan: {foto: 'Foto sampul (boleh kosong, otomatis dari Drive atau PDF)', url: 'Link e-book atau tulisan', body: 1}
+  };
+  const xType = () => {
+    const f = $('#xf'), c = XT[f.elements.type.value];
+    $('#xft').textContent = c.foto; $('#xfu').textContent = c.url || '';
+    f.querySelector('[data-f=url]').classList.toggle('gh', !c.url); f.querySelector('[data-f=body]').classList.toggle('gh', !c.body);
+  };
+  $('#xf').elements.type.onchange = xType; xType();
   $('#xf').onsubmit = async e => {
     e.preventDefault();
     const E = e.target.elements, file = E.file.files[0]; let img = null;
-    if (E.type.value === 'galeri' && !file) return alert('Galeri butuh foto.');
+    if ((E.type.value === 'galeri' || E.type.value === 'ekskul') && !file) return alert('Foto kegiatan wajib diisi.');
     if (E.type.value === 'video' && !E.url.value) return alert('Video butuh link YouTube.');
     if (file) {
       const n = Date.now() + '-' + file.name.replace(/[^\w.]/g, '_');
@@ -1098,9 +1112,9 @@ async function adminPage() {
       if (u.error) return alert('Gagal unggah foto: ' + u.error.message);
       img = sb.storage.from('media').getPublicUrl(n).data.publicUrl;
     }
-    const {error} = await sb.from('items').insert({type: E.type.value, title: E.title.value, body: E.body.value || null, url: E.url.value || null, image_url: img});
+    const {error} = await sb.from('items').insert({type: E.type.value, title: E.title.value, body: XT[E.type.value].body ? (E.body.value || null) : null, url: XT[E.type.value].url ? (E.url.value || null) : null, image_url: img});
     if (error) return alert('Gagal menyimpan: ' + error.message);
-    e.target.reset(); xlist();
+    e.target.reset(); xType(); xlist();
   };
   xlist();
 
