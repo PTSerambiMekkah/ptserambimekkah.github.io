@@ -819,7 +819,7 @@ async function brosurInit(url) {
     const pdf = await pdfjsLib.getDocument({url}).promise, n = Math.min(pdf.numPages, 80);
     const p1 = await pdf.getPage(1), v1 = p1.getViewport({scale: 1}), land = v1.width > v1.height;
     let mode = S.brosur_mode || 'auto'; if (mode === 'auto') mode = land ? 'single' : n <= 2 ? 'spread' : 'cover';
-    const W = land ? 1300 : 820, H = Math.round(v1.height * W / v1.width), nodes = [];
+    const W = land ? 1500 : 1000, H = Math.round(v1.height * W / v1.width), nodes = [];
     for (let i = 1; i <= n; i++) {
       if (!document.body.contains(bk)) return;
       tx.textContent = `Memuat halaman ${i} dari ${n}…`;
