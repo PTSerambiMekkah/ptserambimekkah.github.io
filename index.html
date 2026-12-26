@@ -351,6 +351,21 @@ html[dir=rtl] .mp.hdc p:first-child::first-letter{float:none;font:inherit;color:
 html[dir=rtl] .lt svg,html[dir=rtl] .btn svg{margin-left:0;margin-right:6px;transform:scaleX(-1)}
 html[dir=rtl] .pbn small span:nth-child(2){display:inline-block;transform:scaleX(-1)}
 html[dir=rtl] .mp p{text-align:right}
+/* statistik & perangkat */
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.sk>div{background:linear-gradient(160deg,#0f5a33,#0c3b22);color:#fff;border-radius:14px;padding:14px 16px;border:1px solid rgba(201,151,28,.5)}
+.sk b{display:block;font:700 1.8rem Amiri,serif;color:#e8c25a;line-height:1.1}.sk span{font-size:.82rem;color:#cfe3d5}
+.sch{display:flex;align-items:flex-end;gap:3px;height:150px;padding:8px;border:1px solid #cfdad2;border-radius:12px;background:#fff}
+.sch i{flex:1;min-width:2px;background:linear-gradient(var(--y),var(--g));border-radius:3px 3px 0 0}.scl{display:flex;justify-content:space-between;font-size:.78rem;color:var(--m);margin:4px 2px 14px}
+.sgr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.sgr h4,.adm h4{margin:.6em 0 .4em;color:var(--gd)}
+.sbr{display:grid;grid-template-columns:minmax(80px,1.3fr) 2fr auto;gap:8px;align-items:center;margin:5px 0;font-size:.88rem}
+.sbr span{overflow-wrap:anywhere}.sbr i{display:block;height:9px;border-radius:5px;background:linear-gradient(90deg,var(--g),var(--y));width:var(--w)}.sbr b{font-size:.85rem}
+.pgr{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid #e2eae4}
+.pgr.menunggu{background:rgba(201,151,28,.1);border-radius:10px;padding-inline:10px}
+.pgi small{display:block;color:var(--m);font-size:.78rem;overflow-wrap:anywhere}.pgi b{margin-inline-end:8px}
+.me{font-style:normal;background:var(--g);color:#fff;border-radius:99px;padding:1px 9px;font-size:.72rem;font-weight:800}
+.pgb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pgb .btn{padding:6px 12px;font-size:.82rem}
+.bdg{border-radius:99px;padding:3px 11px;font-size:.74rem;font-weight:800;background:#e1ece4;color:var(--g)}.bdg.menunggu{background:#fbe9bd;color:#7a5600}.bdg.ditolak{background:#f5d4d0;color:#8a2a22}
 </style>
 </head>
 <body>
@@ -400,7 +415,8 @@ const nl = t => esc(t).replace(/\n/g, '<br>');
 const tgl = d => new Date(d).toLocaleDateString(lang === 'en' ? 'en-US' : lang === 'ar' ? 'ar-u-ca-gregory' : 'id-ID', {day:'numeric', month:'long', year:'numeric'});
 
 const ok = !!(CFG.url && CFG.key);
-const sb = ok ? supabase.createClient(CFG.url, CFG.key) : null;
+let DEVTOK = ''; try { DEVTOK = localStorage.getItem('ptsm_dev') || ''; } catch (_) {}
+const sb = ok ? supabase.createClient(CFG.url, CFG.key, DEVTOK ? {global: {headers: {'x-device-token': DEVTOK}}} : undefined) : null;
 let S = {...DEF}, user = null;
 let lang = 'id'; try { const l_ = localStorage.getItem('lang'); lang = (l_ === 'en' || l_ === 'ar') ? l_ : 'id'; } catch (_) {}
 const c = k => (lang === 'en' && S[k + '_en']) || S[k];
@@ -547,6 +563,7 @@ function banner() {
 async function route() {
   await route0();
   banner();
+  track();
   const A_ = $('#app'); A_.classList.remove('pgin'); void A_.offsetWidth; A_.classList.add('pgin');
   const adm_ = location.hash.startsWith('#admin');
   document.documentElement.lang = lang; document.documentElement.dir = (lang === 'ar' && !adm_) ? 'rtl' : 'ltr';
@@ -1015,10 +1032,95 @@ async function route0() {
   }
 }
 
+// ---- penanda perangkat, statistik, dan pendaftaran perangkat admin ----
+const rnd = n => [...crypto.getRandomValues(new Uint8Array(n))].map(b => b.toString(16).padStart(2, '0')).join('');
+function devName() {
+  const u = navigator.userAgent || '';
+  const os = /iPhone/i.test(u) ? 'iPhone' : /iPad/i.test(u) ? 'iPad' : /Android/i.test(u) ? 'Android' : /Windows/i.test(u) ? 'Windows' : /Mac/i.test(u) ? 'Mac' : /Linux/i.test(u) ? 'Linux' : 'Perangkat';
+  const br = /Edg\//i.test(u) ? 'Edge' : /OPR\//i.test(u) ? 'Opera' : /Firefox/i.test(u) ? 'Firefox' : /Chrome|CriOS/i.test(u) ? 'Chrome' : /Safari/i.test(u) ? 'Safari' : 'Peramban';
+  return `${os} · ${br}`;
+}
+let _lastTrack = '';
+function track() {
+  try {
+    if (!ok || location.protocol === 'file:' || navigator.webdriver || DEVTOK) return;
+    const ua = navigator.userAgent || ''; if (/bot|crawl|spider|headless|lighthouse|preview/i.test(ua)) return;
+    const h = location.hash || '#beranda'; if (h.startsWith('#admin') || h === _lastTrack) return; _lastTrack = h;
+    let vid = localStorage.getItem('ptsm_vid'); if (!vid) { vid = rnd(16); localStorage.setItem('ptsm_vid', vid); }
+    const mob = /Mobi|Android|iPhone|iPod/i.test(ua), tab = /iPad|Tablet/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+    let src = 'langsung';
+    try { if (document.referrer) { const u = new URL(document.referrer); if (u.host !== location.host) src = u.host.replace(/^www\./, '').slice(0, 60); } } catch (_) {}
+    sb.from('kunjungan').insert({vid, halaman: h.slice(0, 80), perangkat: tab ? 'tablet' : mob ? 'hp' : 'laptop', bahasa: lang, sumber: src, zona: (Intl.DateTimeFormat().resolvedOptions().timeZone || '').slice(0, 40)}).then(() => {}, () => {});
+  } catch (_) {}
+}
+const PAGENAME = {'#beranda': 'Beranda', '#tentang': 'Tentang Kami', '#berita': 'Berita', '#galeri': 'Galeri', '#video': 'Video', '#ekskul': 'Ekstrakurikuler', '#prestasi': 'Prestasi', '#perpustakaan': 'Perpustakaan', '#psb': 'Penerimaan Santri Baru', '#pembayaran': 'Pembayaran', '#kontak': 'Kontak', '#brosur': 'Brosur', '#muassis': 'Muassis', '#pimpinan': 'Pimpinan & Struktur'};
+const pageName = k => { if (!k) return '-'; const [a, b] = k.split('/'); const n = PAGENAME[a] || k; return b ? `${n} › ${b}` : n; };
+async function statistikAdmin(hari) {
+  hari = hari || window._sh || 30; window._sh = hari;
+  const box = $('#sta'); if (!box) return; box.innerHTML = '<p>Memuat…</p>';
+  const {data, error} = await sb.rpc('statistik', {hari});
+  if (error || !data) { box.innerHTML = '<p class="note">Statistik belum aktif. Jalankan <b>setup9_statistik.sql</b> di Supabase SQL Editor.</p>'; return; }
+  const n = v => Number(v || 0).toLocaleString('id-ID');
+  const bars = (arr, lab) => { arr = arr || []; const m = Math.max(1, ...arr.map(a => +a.n)); return arr.length ? arr.map(a => `<div class="sbr"><span>${esc(lab ? lab(a.k) : (a.k || '-'))}</span><i style="--w:${(a.n / m * 100).toFixed(1)}%"></i><b>${n(a.n)}</b></div>`).join('') : '<p class="mh">Belum ada data.</p>'; };
+  const days = data.harian || [], mx = Math.max(1, ...days.map(d => +d.tayang));
+  box.innerHTML = `<div class="chips">${[7, 30, 90].map(h => `<button type="button" data-h="${h}" class="${h === hari ? 'on' : ''}">${h} hari terakhir</button>`).join('')}</div>
+    <div class="sk"><div><b>${n(data.total)}</b><span>Kunjungan halaman</span></div><div><b>${n(data.unik)}</b><span>Pengunjung unik</span></div><div><b>${n(data.hari_ini)}</b><span>Kunjungan hari ini</span></div><div><b>${n(data.semua)}</b><span>Sejak awal (${n(data.unik_semua)} unik)</span></div></div>
+    <h4>Per hari</h4><div class="sch">${days.map(d => `<i title="${d.tgl}: ${d.tayang} kunjungan, ${d.unik} pengunjung" style="height:${Math.max(3, d.tayang / mx * 100).toFixed(1)}%"></i>`).join('') || '<p class="mh">Belum ada data.</p>'}</div>
+    <div class="scl"><span>${days.length ? days[0].tgl : ''}</span><span>${days.length ? days[days.length - 1].tgl : ''}</span></div>
+    <div class="sgr"><div><h4>Halaman terpopuler</h4>${bars(data.halaman, pageName)}</div>
+      <div><h4>Perangkat</h4>${bars(data.perangkat, k => ({hp: 'HP', laptop: 'Laptop / PC', tablet: 'Tablet'}[k] || k))}</div>
+      <div><h4>Bahasa</h4>${bars(data.bahasa, k => ({id: 'Indonesia', en: 'English', ar: 'العربية'}[k] || k))}</div>
+      <div><h4>Asal pengunjung</h4>${bars(data.sumber)}</div>
+      <div><h4>Zona waktu (perkiraan wilayah)</h4>${bars(data.zona)}</div></div>
+    <p class="mh">Data anonim: tidak ada nama, alamat IP, atau data pribadi. "Pengunjung unik" dihitung dari penanda acak di tiap peramban (orang yang sama di dua perangkat terhitung dua). Kunjungan dari perangkat admin tidak dihitung.</p>`;
+  box.querySelectorAll('[data-h]').forEach(b => b.onclick = () => statistikAdmin(+b.dataset.h));
+}
+const fdt = v => v ? new Date(v).toLocaleString('id-ID', {dateStyle: 'medium', timeStyle: 'short'}) : '-';
+async function perangkatAdmin(cur) {
+  const box = $('#pga'); if (!box) return;
+  const {data, error} = await sb.from('perangkat').select('*');
+  if (error) { box.innerHTML = `<p class="note">Tidak bisa memuat daftar perangkat: ${esc(error.message)}</p>`; return; }
+  const rank = {menunggu: 0, disetujui: 1, ditolak: 2}, lab = {menunggu: 'Menunggu persetujuan', disetujui: 'Disetujui', ditolak: 'Ditolak'};
+  const rows = (data || []).sort((a, b) => rank[a.status] - rank[b.status] || new Date(b.dibuat) - new Date(a.dibuat));
+  box.innerHTML = `<p class="mh">Perangkat baru yang masuk dengan email dan kata sandi admin muncul di sini sebagai <b>menunggu</b>. Setujui hanya perangkat milik Anda atau pengurus yang dipercaya. Hanya perangkat yang <b>disetujui</b> yang bisa mengubah isi situs.</p>
+  <div class="scr tall">${rows.map(r => `<div class="pgr ${r.status}"><div class="pgi"><b>${esc(r.nama || 'Perangkat')}</b>${r.id === cur ? '<em class="me">perangkat ini</em>' : ''}<small>${esc(r.info || '')}</small><small>Terdaftar ${fdt(r.dibuat)} · terakhir dipakai ${fdt(r.terakhir)}</small></div>
+    <div class="pgb"><span class="bdg ${r.status}">${lab[r.status]}</span>
+    ${r.status !== 'disetujui' ? `<button type="button" class="btn" data-a="ok" data-i="${r.id}">Setujui</button>` : r.id !== cur ? `<button type="button" class="btn o" data-a="no" data-i="${r.id}">Cabut</button>` : ''}
+    ${r.status === 'menunggu' ? `<button type="button" class="btn o" data-a="no" data-i="${r.id}">Tolak</button>` : ''}
+    <button type="button" class="btn o" data-a="nm" data-i="${r.id}" data-n="${esc(r.nama || '')}">Ganti nama</button>
+    ${r.id !== cur ? `<button type="button" class="btn o" data-a="del" data-i="${r.id}">Hapus</button>` : ''}</div></div>`).join('') || '<p>Belum ada perangkat.</p>'}</div>`;
+  box.querySelectorAll('[data-a]').forEach(b => b.onclick = async () => {
+    const id = b.dataset.i, a = b.dataset.a; let res;
+    if (a === 'ok') res = await sb.from('perangkat').update({status: 'disetujui'}).eq('id', id);
+    else if (a === 'no') { if (!confirm('Cabut akses perangkat ini?')) return; res = await sb.from('perangkat').update({status: 'ditolak'}).eq('id', id); }
+    else if (a === 'del') { if (!confirm('Hapus perangkat ini dari daftar?')) return; res = await sb.from('perangkat').delete().eq('id', id); }
+    else { const nm = prompt('Nama perangkat:', b.dataset.n); if (nm === null) return; res = await sb.from('perangkat').update({nama: nm.slice(0, 60)}).eq('id', id); }
+    if (res.error) return alert('Gagal: ' + res.error.message);
+    perangkatAdmin(cur);
+  });
+}
+function gateScreen(st, info) {
+  const A = $('#app'), out = '<button type="button" class="btn o" id="gout">Keluar</button>';
+  const wrap = (h, b) => { A.innerHTML = `<section class="wrap"><h2>${h}</h2>${b}</section>`; const o = $('#gout'); if (o) o.onclick = async () => { await sb.auth.signOut(); user = null; route(); }; };
+  if (st === 'tanpa_token') return wrap('Perangkat tidak dikenali', `<p class="note">Peramban ini belum mengirim penanda perangkat. Muat ulang halaman. Jika tetap begini, jalankan <b>setup10_batal.sql</b> di Supabase SQL Editor dan hubungi pengembang.</p><p><button class="btn" onclick="location.reload()">Muat ulang</button> ${out}</p>`);
+  if (st === 'menunggu') return wrap('Menunggu persetujuan', `<p>Perangkat ini (<b>${esc(info.nama || '')}</b>) sudah didaftarkan dan <b>menunggu persetujuan</b>. Minta admin yang sudah terdaftar membuka Panel Admin > tab <b>Perangkat</b>, lalu menyetujuinya.</p><p><button class="btn" id="gre">Periksa lagi</button> ${out}</p>`);
+  if (st === 'ditolak') return wrap('Perangkat tidak diizinkan', `<p class="note">Perangkat ini tidak disetujui sebagai perangkat admin. Hubungi admin utama jika ini keliru.</p><p>${out}</p>`);
+  wrap('Daftarkan perangkat ini', `<p>Untuk keamanan, hanya perangkat yang terdaftar yang bisa mengubah isi situs. Daftarkan perangkat ini lalu tunggu persetujuan dari admin yang sudah terdaftar. (Jika belum ada perangkat terdaftar sama sekali, perangkat ini langsung disetujui.)</p>
+    <form id="gf"><label>Nama perangkat<input id="gn" value="${esc(devName())}" maxlength="60" required></label><p><button class="btn">Daftarkan perangkat ini</button> ${out}</p></form>`);
+  const f = $('#gf'); if (f) f.onsubmit = async e => {
+    e.preventDefault(); const r = await sb.rpc('daftar_perangkat', {p_nama: $('#gn').value, p_info: (navigator.userAgent || '').slice(0, 200)});
+    if (r.error) return alert('Gagal mendaftar: ' + r.error.message); route();
+  };
+  const g = $('#gre'); if (g) g.onclick = () => route();
+}
 let adminTab = 'isi';
 async function adminPage() {
   const A = $('#app');
   if (!ok) { A.innerHTML = '<section class="wrap"><h2>Admin</h2><p class="note">Supabase belum tersambung. Isi <b>CFG.url</b> dan <b>CFG.key</b> di bagian atas script pada index.html.</p></section>'; return; }
+  if (!DEVTOK) {
+    try { localStorage.setItem('ptsm_dev', rnd(32)); location.reload(); } catch (_) { A.innerHTML = '<section class="wrap"><h2>Admin</h2><p class="note">Penyimpanan peramban dimatikan, panel admin tidak bisa dipakai.</p></section>'; }
+    return;
+  }
   if (!user) {
     A.innerHTML = `<section class="wrap"><h2>Masuk admin</h2><form id="lf"><label for="em">Email</label><input id="em" type="email" required><label for="pw">Kata sandi</label><input id="pw" type="password" required><p><button class="btn">Masuk</button></p></form></section>`;
     $('#lf').onsubmit = async e => {
@@ -1029,8 +1131,13 @@ async function adminPage() {
     };
     return;
   }
+  const dv = await sb.rpc('cek_perangkat'), dst = dv.error ? 'nonaktif' : (dv.data && dv.data.status) || 'nonaktif';
+  if (dst !== 'disetujui' && dst !== 'nonaktif') return gateScreen(dst, dv.data || {});
+  const gate = dst === 'disetujui', cur = gate ? dv.data.id : null;
+  let pend = 0; if (gate) { const pr = await sb.from('perangkat').select('id', {count: 'exact', head: true}).eq('status', 'menunggu'); pend = pr.count || 0; }
+  if (!gate && adminTab === 'perangkat') adminTab = 'isi';
   const ps = await posts();
-  const TABS = [['isi', 'Isi Situs'], ['berita', 'Berita'], ['media', 'Galeri & Media'], ['struktur', 'Struktur'], ['muassis', 'Muassis'], ['brosur', 'Brosur'], ['psb', 'Pendaftar PSB']];
+  const TABS = [['isi', 'Isi Situs'], ['berita', 'Berita'], ['media', 'Galeri & Media'], ['struktur', 'Struktur'], ['muassis', 'Muassis'], ['brosur', 'Brosur'], ['psb', 'Pendaftar PSB'], ['statistik', 'Statistik'], ...(gate ? [['perangkat', 'Perangkat' + (pend ? ` (${pend})` : '')]] : [])];
   const GRP = [['Beranda', ['hero_title', 'hero_sub', 'statistik']], ['Tentang', ['tentang', 'sejarah', 'visi', 'misi']], ['Kontak', ['alamat', 'telepon', 'email', 'whatsapp']], ['Layanan', ['psb_info', 'donasi']], ['Footer & Sosmed', ['footer_tagline', 'badges', 'facebook', 'instagram', 'youtube', 'tiktok']]];
   const gOf = k => { const i = GRP.findIndex(g => g[1].includes(k)); return i < 0 ? 0 : i; };
   A.innerHTML = `<section class="wrap adm"><div class="bar"><h2>Panel admin</h2><button id="out" class="btn o">Keluar</button></div>
@@ -1065,8 +1172,10 @@ async function adminPage() {
       <p><button class="btn">Simpan</button> <button type="button" class="btn o" id="mc" hidden>Batal ubah</button></p></form></div>
     <div><h3>Daftar muassis</h3><div class="scr" id="ml"></div></div></div></div>
   <div class="tp" data-tp="brosur"><div id="bsa"></div></div>
+  <div class="tp" data-tp="statistik"><div id="sta"></div></div>
+  <div class="tp" data-tp="perangkat"><div id="pga"></div></div>
   <div class="tp" data-tp="psb"><p><button type="button" id="csv" class="btn o">Unduh CSV</button></p><div class="scr tall" id="pl"></div></div></section>`;
-  const tab = t => { adminTab = t; A.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); A.querySelectorAll('.tp').forEach(p => p.hidden = p.dataset.tp !== t); };
+  const tab = t => { adminTab = t; A.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); A.querySelectorAll('.tp').forEach(p => p.hidden = p.dataset.tp !== t); if (t === 'statistik') statistikAdmin(); if (t === 'perangkat') perangkatAdmin(cur); };
   A.querySelectorAll('.tabs button').forEach(b => b.onclick = () => tab(b.dataset.t));
   const grp = i => { A.querySelectorAll('.chips button').forEach(b => b.classList.toggle('on', +b.dataset.g === i)); A.querySelectorAll('#sf label').forEach(l => l.classList.toggle('gh', +l.dataset.g !== i)); };
   A.querySelectorAll('.chips button').forEach(b => b.onclick = () => grp(+b.dataset.g));
