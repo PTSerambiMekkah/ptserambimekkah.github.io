@@ -578,9 +578,9 @@ const SZ = [
   ['Bendahara & Keuangan', [120,145,520,295]],
   ['Sekretariat & Humas', [495,155,1075,355]],
   ['SPM & EMKK', [1025,145,1435,295]],
-  ['PFUK', [0,425,840,750]],
-  ['PDTL', [840,425,1425,750], [[840,425,1130,750],[1130,590,1425,750]]],
-  ["Ma'had Aly", [1130,425,1545,750], [[1130,425,1545,590],[1425,590,1545,750]]]
+  ['PFUK', [0,425,700,750]],
+  ['PDTL', [800,425,1260,750], [[800,425,1130,750],[1130,590,1260,750]]],
+  ["Ma'had Aly", [1130,425,1545,750], [[1130,425,1545,590],[1260,590,1545,750]]]
 ];
 // Posisi tetap di bagan. k=kunci, L=label admin, n/j=nama/jabatan awal, b=kotak pil, c=lingkaran foto (cx,cy,R), f=ukuran huruf (nama, jabatan)
 const SLOTS = [
@@ -597,20 +597,16 @@ const SLOTS = [
   {k:'kepala_pdtl', L:'Kepala PDTL', n:'Ahmad Darmawan,M.H', j:'Kepala PDTL', b:[867,436,1078.5,481], c:[889,458.5,30], f:[15.5,13.5]},
   {k:'mudir', L:"Mudir / Na'ib Ma'had Aly", n:"Mudir / Na'ib Ma'had Aly", j:'', b:[1311,436.5,1552.5,488], c:[1337,462,34.5], f:[18,0], t:'m'},
   {k:'biro_akademik', L:'Biro Akademik', n:'M.Mudrik,Lc.M.H', j:'Biro Akademik', b:[1144,488.5,1278,517], c:[1158,502.5,19], f:[10.5,8.8]},
-  {k:'kemahasantrian', L:'Kemahasantrian', n:'Ulin Nuha,Lc.,M.H', j:'Kemahasantrian', b:[1144,535.5,1274.5,563.5], c:[1157,549.5,18.5], f:[10.5,8.8]},
-  {k:'tu_kurikulum', L:'Tata Usaha Kurikulum', n:'Shylfia Rahmadayena,S.Pd', j:'Tata usaha Kurikulum', b:[398.5,491.5,527.5,519], c:[411,505,14.5], f:[10,8.6]},
-  {k:'tu_mibp', L:'Tata Usaha MIBP', n:'Uche Ramadhani', j:'Tata Usaha MIBP', b:[141,512,254.5,541.5], c:[131,527,19.5], f:[10.5,8.8]},
-  {k:'tu_kesiswaan', L:'Tata Usaha Kesiswaan', n:'Suci Nova A,S.Pd', j:'Tata usaha Keisiswaan', b:[414,534,528,562], c:[413,549,15.5], f:[10,8.6]},
+  {k:'tu_kurikulum', L:'Tata Usaha Kurikulum', n:'Shylfia Rahmadayena,S.Pd', j:'Tata usaha Kurikulum', b:[398.5,505.5,527.5,534], c:[411,520,17], f:[10,8.6]},
+  {k:'tu_mibp', L:'Tata Usaha MIBP', n:'Uche Ramadhani', j:'Tata Usaha MIBP', b:[141,505.5,254.5,534], c:[131,520,17], f:[10.5,8.8]},
   {k:'waka_pfuk_mibp', L:'Waka PFUK MIBP', n:'Srifa Yanis,S.S', j:'Waka PFUK MIBP', b:[35,611.5,167,644], c:[30,627.5,21.5], f:[10.8,8.8]},
   {k:'waka_pfuk_smp', L:'Waka PFUK SMP', n:'Nurhazizah Yuslim,S.Pd', j:'Waka PFUK SMP', b:[201.5,612,336.5,644], c:[200,627.5,21.5], f:[10.5,8.8]},
   {k:'waka_pfuk_sma', L:'Waka PFUK SMA', n:'Masril,S.Pd.I', j:'Waka PFUK SMA', b:[372,611,509.5,643], c:[376,626.5,21.5], f:[10.8,8.8]},
   {k:'waka_pfuk_ma', L:'Waka PFUK MA', n:'Sonia Eka P,S.Pd.I', j:'Waka PFUK MA', b:[546.5,613,677.5,643], c:[548,628,20.5], f:[10.8,8.8]},
-  {k:'waka_pfuk_madin', L:'Waka PFUK Madin', n:'Yudo Indra P,Lc.,S.Pd', j:'Waka PFUK Madin', b:[709.5,612.5,831.5,642.5], c:[705,627.5,20.5], f:[10.3,8.6]},
-  {k:'waka_aspa', L:'Waka Aspa & Lughoh', n:'Toriq Aziz,Lc.M.H', j:'Waka Aspa & Lughoh', b:[863.5,603.5,998.5,635.5], c:[865,619.5,21.5], f:[10.8,8.8]},
-  {k:'waka_aspi', L:'Waka Aspi & Lughoh', n:"Miftahus Sa'adah,S.pd", j:'Waka Aspi & Lughoh', b:[1058.5,602.5,1191.5,635], c:[1056,618.5,21.5], f:[10.8,8.8]},
-  {k:'waka_lail', L:'Waka Durusul Lail & LT2Q', n:'Asep Saepul M,Lc.,M.H', j:'Waka Durusul Lail & LT2Q', b:[1263,602.5,1411.5,635], c:[1280,618.5,18], f:[10.3,8.4]},
-  {k:'tendik_kelas', L:'Kotak bawah PFUK', n:'TENDIK, TEPENDIK, MUSYRIF, WALI KELAS', j:'', b:[240,690,626.5,748], t:'t', f:[15.5,0]},
-  {k:'tendik_asrama', L:'Kotak bawah PDTL', n:'TENDIK, TEPENDIK, MUSYRIF, WALI ASRAMA', j:'', b:[911.5,687.5,1297.5,745.5], t:'t', f:[15.5,0]},
+  {k:'waka_aspa', L:'Waka ASPA, Lughoh & PFUK Madin', n:'Toriq Aziz,Lc.M.H', j:'Waka ASPA, Lughoh & PFUK Madin', b:[863.5,603.5,1058,635.5], c:[865,619.5,21.5], f:[10.8,8.8]},
+  {k:'waka_aspi', L:'Waka Aspi & Lughoh', n:"Miftahus Sa'adah,S.pd", j:'Waka Aspi & Lughoh', b:[1085,602.5,1225,635], c:[1083,618.5,21.5], f:[10.8,8.8]},
+  {k:'tendik_kelas', L:'Kotak bawah PFUK', n:'TENDIK, TEPENDIK, MUSYRIF, WALI KELAS', j:'', b:[130.5,690,516.5,748], t:'t', f:[15.5,0]},
+  {k:'tendik_asrama', L:'Kotak bawah PDTL', n:'TENDIK, TEPENDIK, MUSYRIF, WALI ASRAMA', j:'', b:[808,687.5,1194,745.5], t:'t', f:[15.5,0]},
   {k:'dosen', L:"Kotak Ma'had Aly", n:'Dosen/Muhadhir', j:'', b:[1324,690,1499.5,737.5], t:'t', f:[15.5,0]}
 ];
 const LINES = `<svg class="szl" viewBox="0 0 1568 784" preserveAspectRatio="none" aria-hidden="true">
@@ -618,11 +614,11 @@ const LINES = `<svg class="szl" viewBox="0 0 1568 784" preserveAspectRatio="none
 <rect x="421" y="106" width="724" height="261" rx="16"/>
 <path d="M783.5 106V399M783.5 232.5H860M783.5 260H715M783.5 331.5H717"/>
 <path d="M321 585V413Q321 399 335 399H1412Q1426.5 399 1426.5 413V700"/>
-<path d="M986 399V579M321 180V258M1226.5 200V250M321 504H400M321 548H412M255 531H321M1426.5 504H1230M1426.5 548H1230"/>
-<rect x="67" y="578" width="665" height="93" rx="14"/>
-<path d="M268 578V671M433 578V700M597 578V671"/>
-<rect x="885" y="579" width="465" height="89" rx="14"/>
-<path d="M1123 579V700"/>
+<path d="M986 399V579M321 180V258M1226.5 200V250M255 520H400M1426.5 504H1230"/>
+<rect x="67" y="578" width="513" height="93" rx="14"/>
+<path d="M268 578V671M433 578V671M323.5 671V700"/>
+<rect x="885" y="579" width="232" height="89" rx="14"/>
+<path d="M1001 668V700"/>
 </g>
 <g fill="none" stroke="#08717f" stroke-width="3" stroke-dasharray="7 3">
 <path d="M511 180.8H660M914 180.8H1042M446 460H867M1078 460H1311"/></g></svg>`;
