@@ -363,7 +363,7 @@ html[dir=rtl] .mp p{text-align:right}
 .pgr{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid #e2eae4}
 .pgr.menunggu{background:rgba(201,151,28,.1);border-radius:10px;padding-inline:10px}
 .pgi small{display:block;color:var(--m);font-size:.78rem;overflow-wrap:anywhere}.pgi b{margin-inline-end:8px}
-.me{font-style:normal;background:var(--g);color:#fff;border-radius:99px;padding:1px 9px;font-size:.72rem;font-weight:800}
+.me.ut{background:var(--y);color:#10281a}.me{margin-inline-end:6px;font-style:normal;background:var(--g);color:#fff;border-radius:99px;padding:1px 9px;font-size:.72rem;font-weight:800}
 .pgb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pgb .btn{padding:6px 12px;font-size:.82rem}
 .bdg{border-radius:99px;padding:3px 11px;font-size:.74rem;font-weight:800;background:#e1ece4;color:var(--g)}.bdg.menunggu{background:#fbe9bd;color:#7a5600}.bdg.ditolak{background:#f5d4d0;color:#8a2a22}
 </style>
@@ -1076,27 +1076,36 @@ async function statistikAdmin(hari) {
   box.querySelectorAll('[data-h]').forEach(b => b.onclick = () => statistikAdmin(+b.dataset.h));
 }
 const fdt = v => v ? new Date(v).toLocaleString('id-ID', {dateStyle: 'medium', timeStyle: 'short'}) : '-';
-async function perangkatAdmin(cur) {
+async function perangkatAdmin(cur, isUtama) {
   const box = $('#pga'); if (!box) return;
   const {data, error} = await sb.from('perangkat').select('*');
   if (error) { box.innerHTML = `<p class="note">Tidak bisa memuat daftar perangkat: ${esc(error.message)}</p>`; return; }
+  const fitur = (data || []).some(r => 'utama' in r), adaUtama = (data || []).some(r => r.utama);
+  const kelola = fitur ? isUtama : true;      // sebelum setup11: perilaku lama
   const rank = {menunggu: 0, disetujui: 1, ditolak: 2}, lab = {menunggu: 'Menunggu persetujuan', disetujui: 'Disetujui', ditolak: 'Ditolak'};
-  const rows = (data || []).sort((a, b) => rank[a.status] - rank[b.status] || new Date(b.dibuat) - new Date(a.dibuat));
-  box.innerHTML = `<p class="mh">Perangkat baru yang masuk dengan email dan kata sandi admin muncul di sini sebagai <b>menunggu</b>. Setujui hanya perangkat milik Anda atau pengurus yang dipercaya. Hanya perangkat yang <b>disetujui</b> yang bisa mengubah isi situs.</p>
-  <div class="scr tall">${rows.map(r => `<div class="pgr ${r.status}"><div class="pgi"><b>${esc(r.nama || 'Perangkat')}</b>${r.id === cur ? '<em class="me">perangkat ini</em>' : ''}<small>${esc(r.info || '')}</small><small>Terdaftar ${fdt(r.dibuat)} · terakhir dipakai ${fdt(r.terakhir)}</small></div>
-    <div class="pgb"><span class="bdg ${r.status}">${lab[r.status]}</span>
-    ${r.status !== 'disetujui' ? `<button type="button" class="btn" data-a="ok" data-i="${r.id}">Setujui</button>` : r.id !== cur ? `<button type="button" class="btn o" data-a="no" data-i="${r.id}">Cabut</button>` : ''}
+  const rows = (data || []).sort((a, b) => (b.utama ? 1 : 0) - (a.utama ? 1 : 0) || rank[a.status] - rank[b.status] || new Date(b.dibuat) - new Date(a.dibuat));
+  const info = !fitur ? '' : !adaUtama
+    ? `<div class="note"><b>Belum ada perangkat utama.</b> Jadikan perangkat ini (perangkat Anda yang paling dipercaya) sebagai perangkat utama. Perangkat utama tidak bisa dicabut oleh perangkat lain dan hanya dia yang bisa mengelola perangkat lain.<p><button type="button" class="btn" id="pjt">Jadikan perangkat ini utama</button></p></div>`
+    : isUtama ? '<p class="mh">Perangkat ini adalah <b>perangkat utama</b>: hanya perangkat ini yang bisa menyetujui, mencabut, atau menghapus perangkat lain. Perangkat utama sendiri tidak bisa dicabut oleh perangkat lain.</p>'
+    : '<p class="note">Anda memakai perangkat admin biasa. Hanya <b>perangkat utama</b> yang bisa menyetujui atau mencabut perangkat.</p>';
+  box.innerHTML = `${info}<p class="mh">Perangkat baru yang masuk dengan email dan kata sandi admin muncul di sini sebagai <b>menunggu</b>. Setujui hanya perangkat milik Anda atau pengurus yang dipercaya.</p>
+  <div class="scr tall">${rows.map(r => `<div class="pgr ${r.status}"><div class="pgi"><b>${esc(r.nama || 'Perangkat')}</b>${r.utama ? '<em class="me ut">utama</em>' : ''}${r.id === cur ? '<em class="me">perangkat ini</em>' : ''}<small>${esc(r.info || '')}</small><small>Terdaftar ${fdt(r.dibuat)} · terakhir dipakai ${fdt(r.terakhir)}</small></div>
+    <div class="pgb"><span class="bdg ${r.status}">${lab[r.status]}</span>${kelola ? `
+    ${r.status !== 'disetujui' ? `<button type="button" class="btn" data-a="ok" data-i="${r.id}">Setujui</button>` : (!r.utama && r.id !== cur) ? `<button type="button" class="btn o" data-a="no" data-i="${r.id}">Cabut</button>` : ''}
     ${r.status === 'menunggu' ? `<button type="button" class="btn o" data-a="no" data-i="${r.id}">Tolak</button>` : ''}
+    ${fitur && isUtama && r.status === 'disetujui' && !r.utama ? `<button type="button" class="btn o" data-a="ut" data-i="${r.id}">Jadikan utama</button>` : ''}
     <button type="button" class="btn o" data-a="nm" data-i="${r.id}" data-n="${esc(r.nama || '')}">Ganti nama</button>
-    ${r.id !== cur ? `<button type="button" class="btn o" data-a="del" data-i="${r.id}">Hapus</button>` : ''}</div></div>`).join('') || '<p>Belum ada perangkat.</p>'}</div>`;
+    ${!r.utama && r.id !== cur ? `<button type="button" class="btn o" data-a="del" data-i="${r.id}">Hapus</button>` : ''}` : ''}</div></div>`).join('') || '<p>Belum ada perangkat.</p>'}</div>`;
+  const pj = $('#pjt'); if (pj) pj.onclick = async () => { const r = await sb.rpc('jadikan_utama'); if (r.error) return alert('Gagal: ' + r.error.message); route(); };
   box.querySelectorAll('[data-a]').forEach(b => b.onclick = async () => {
     const id = b.dataset.i, a = b.dataset.a; let res;
     if (a === 'ok') res = await sb.from('perangkat').update({status: 'disetujui'}).eq('id', id);
     else if (a === 'no') { if (!confirm('Cabut akses perangkat ini?')) return; res = await sb.from('perangkat').update({status: 'ditolak'}).eq('id', id); }
     else if (a === 'del') { if (!confirm('Hapus perangkat ini dari daftar?')) return; res = await sb.from('perangkat').delete().eq('id', id); }
+    else if (a === 'ut') { if (!confirm('Alihkan status perangkat utama ke perangkat ini? Perangkat yang sekarang akan menjadi perangkat biasa dan bisa dicabut oleh perangkat utama yang baru.')) return; res = await sb.rpc('alihkan_utama', {p_id: +id}); if (!res.error) return route(); }
     else { const nm = prompt('Nama perangkat:', b.dataset.n); if (nm === null) return; res = await sb.from('perangkat').update({nama: nm.slice(0, 60)}).eq('id', id); }
     if (res.error) return alert('Gagal: ' + res.error.message);
-    perangkatAdmin(cur);
+    perangkatAdmin(cur, isUtama);
   });
 }
 function gateScreen(st, info) {
@@ -1133,7 +1142,7 @@ async function adminPage() {
   }
   const dv = await sb.rpc('cek_perangkat'), dst = dv.error ? 'nonaktif' : (dv.data && dv.data.status) || 'nonaktif';
   if (dst !== 'disetujui' && dst !== 'nonaktif') return gateScreen(dst, dv.data || {});
-  const gate = dst === 'disetujui', cur = gate ? dv.data.id : null;
+  const gate = dst === 'disetujui', cur = gate ? dv.data.id : null, isUtama = gate && !!dv.data.utama;
   let pend = 0; if (gate) { const pr = await sb.from('perangkat').select('id', {count: 'exact', head: true}).eq('status', 'menunggu'); pend = pr.count || 0; }
   if (!gate && adminTab === 'perangkat') adminTab = 'isi';
   const ps = await posts();
@@ -1175,7 +1184,7 @@ async function adminPage() {
   <div class="tp" data-tp="statistik"><div id="sta"></div></div>
   <div class="tp" data-tp="perangkat"><div id="pga"></div></div>
   <div class="tp" data-tp="psb"><p><button type="button" id="csv" class="btn o">Unduh CSV</button></p><div class="scr tall" id="pl"></div></div></section>`;
-  const tab = t => { adminTab = t; A.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); A.querySelectorAll('.tp').forEach(p => p.hidden = p.dataset.tp !== t); if (t === 'statistik') statistikAdmin(); if (t === 'perangkat') perangkatAdmin(cur); };
+  const tab = t => { adminTab = t; A.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); A.querySelectorAll('.tp').forEach(p => p.hidden = p.dataset.tp !== t); if (t === 'statistik') statistikAdmin(); if (t === 'perangkat') perangkatAdmin(cur, isUtama); };
   A.querySelectorAll('.tabs button').forEach(b => b.onclick = () => tab(b.dataset.t));
   const grp = i => { A.querySelectorAll('.chips button').forEach(b => b.classList.toggle('on', +b.dataset.g === i)); A.querySelectorAll('#sf label').forEach(l => l.classList.toggle('gh', +l.dataset.g !== i)); };
   A.querySelectorAll('.chips button').forEach(b => b.onclick = () => grp(+b.dataset.g));
