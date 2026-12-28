@@ -101,7 +101,7 @@ header.sc{background:rgba(12,59,34,.93);backdrop-filter:blur(8px);box-shadow:0 4
 .stat:hover,.vcard:hover{translate:0 -6px;box-shadow:0 12px 26px rgba(12,59,34,.15)}
 .btn{transition:translate .2s,filter .2s}.btn:hover{translate:0 -2px}
 .soc a{transition:translate .2s,background .2s}.soc a:hover{translate:0 -4px}
-.tilt{transition:transform .15s ease-out;will-change:transform}
+.tilt{transition:transform .15s ease-out}
 .gal figure,.vth{position:relative;overflow:hidden}.gal figure{border-radius:6px}
 .gal figure::after,.vth::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
 .gal figure:hover::after,.vth:hover::before{transform:translateX(120%);transition:transform .8s ease}
@@ -228,6 +228,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .stat:hover{background:radial-gradient(220px circle at var(--mx) var(--my),rgba(232,194,90,.28),transparent 70%),linear-gradient(160deg,#0f5a33,#0c3b22)}
 .gal figure{border-radius:14px;box-shadow:0 8px 22px rgba(12,59,34,.14);transition:box-shadow .3s,translate .3s}.gal figure:hover{box-shadow:0 18px 40px rgba(12,59,34,.25);translate:0 -5px}
 .gal img{border-radius:14px 14px 0 0}.gal figcaption{padding:8px 10px;background:rgba(255,255,255,.85)}
+.gal.ek figcaption{padding:13px 10px;text-align:center;font-weight:800;font-size:1.02rem;letter-spacing:.02em;color:var(--gd)}
 .sli img{animation:kb 12s ease-in-out infinite alternate}
 @keyframes kb{from{scale:1}to{scale:1.06}}
 .btn{transition:filter .2s,translate .2s,box-shadow .2s}.btn:hover{translate:0 -2px;box-shadow:0 10px 22px rgba(201,151,28,.35)}
@@ -458,7 +459,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt = (n, sfx) => n.toLocaleString(lang === 'id' ? 'id-ID' : 'en-US') + sfx;
 function tilt() {
   if (calm || matchMedia('(hover: none)').matches) return;
-  document.querySelectorAll('#app .gal img, #app .vth, #app .item img').forEach(el => {
+  document.querySelectorAll('#app .vth, #app .item img').forEach(el => {
     el.classList.add('tilt');
     el.onmousemove = e => {
       const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
@@ -1004,7 +1005,7 @@ async function route0() {
     const xs = (await items(r)).map(x => ({...x, title: pk(x,'title'), body: pk(x,'body')})); let h;
     if (r === 'galeri') h = `<div class="gal">${xs.map(x => `<figure><img src="${safe(x.image_url)}" alt="${esc(x.title)}" loading="lazy"><figcaption>${esc(x.title)}</figcaption></figure>`).join('')}</div>`;
     else if (r === 'video') h = `<div class="vgrid">${xs.map(x => { const e = vid(x.url), th = x.image_url || e.th; return `<div class="vcard"><div class="vth" data-emb="${esc(e.emb)}" data-u="${safe(x.url)}"${th ? ` style="background-image:url('${safe(th)}')"` : ''}><span class="play">&#9654;</span></div><h3>${esc(x.title)}</h3></div>`; }).join('')}</div>`;
-    else if (r === 'ekskul') h = `<div class="gal">${xs.map(x => `<figure>${x.image_url ? `<img src="${safe(x.image_url)}" alt="${esc(x.title)}" loading="lazy">` : `<span class="gph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>`}<figcaption>${esc(x.title)}</figcaption></figure>`).join('')}</div>`;
+    else if (r === 'ekskul') h = `<div class="gal ek">${xs.map(x => `<figure>${x.image_url ? `<img src="${safe(x.image_url)}" alt="${esc(x.title)}" loading="lazy">` : `<span class="gph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>`}<figcaption>${esc(x.title)}</figcaption></figure>`).join('')}</div>`;
     else if (r === 'perpustakaan') h = `<div class="lib">${xs.map(x => {
       const L = x.url ? safe(x.url) : '', dr = vid(x.url).th, pdf = /\.pdf([?#]|$)/i.test(x.url || '');
       const src = x.image_url ? safe(x.image_url) : dr ? esc(dr) : '', body = String(x.body || '');
@@ -1118,6 +1119,19 @@ function gateScreen(st, info) {
   };
   const g = $('#gre'); if (g) g.onclick = () => route();
 }
+async function prepImg(file, max = 1800) {
+  const keep = {blob: file, name: file.name.replace(/[^\w.]/g, '_'), type: file.type || 'application/octet-stream'};
+  if (!/^image\/(jpeg|png|webp)$/i.test(file.type)) return keep;
+  try {
+    const bmp = await createImageBitmap(file, {imageOrientation: 'from-image'});
+    const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    if (k === 1 && file.size < 600 * 1024) return keep;
+    const w = Math.round(bmp.width * k), h = Math.round(bmp.height * k), c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.imageSmoothingQuality = 'high'; g.drawImage(bmp, 0, 0, w, h);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .9));
+    return blob ? {blob, name: file.name.replace(/\.[^.]+$/, '').replace(/[^\w]/g, '_') + '.jpg', type: 'image/jpeg'} : keep;
+  } catch (_) { return keep; }
+}
 let adminTab = 'isi';
 async function adminPage() {
   const A = $('#app');
@@ -1221,8 +1235,8 @@ async function adminPage() {
     if ((E.type.value === 'galeri' || E.type.value === 'ekskul') && !file) return alert('Foto kegiatan wajib diisi.');
     if (E.type.value === 'video' && !E.url.value) return alert('Video butuh link YouTube.');
     if (file) {
-      const n = Date.now() + '-' + file.name.replace(/[^\w.]/g, '_');
-      const u = await sb.storage.from('media').upload(n, file);
+      const o = await prepImg(file), n = Date.now() + '-' + o.name;
+      const u = await sb.storage.from('media').upload(n, o.blob, {contentType: o.type});
       if (u.error) return alert('Gagal unggah foto: ' + u.error.message);
       img = sb.storage.from('media').getPublicUrl(n).data.publicUrl;
     }
@@ -1270,8 +1284,8 @@ async function adminPage() {
     const E = e.target.elements, file = E.file.files[0];
     let img = E.image_url.value;
     if (file) {
-      const n = Date.now() + '-' + file.name.replace(/[^\w.]/g, '_');
-      const up = await sb.storage.from('media').upload(n, file);
+      const o = await prepImg(file), n = Date.now() + '-' + o.name;
+      const up = await sb.storage.from('media').upload(n, o.blob, {contentType: o.type});
       if (up.error) return alert('Gagal unggah foto: ' + up.error.message);
       img = sb.storage.from('media').getPublicUrl(n).data.publicUrl;
     }
